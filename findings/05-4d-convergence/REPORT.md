@@ -38,3 +38,10 @@ The two 15 mrad acquisitions isolate the history dependence. The disc measuremen
 ## How much it matters
 
 A 30 mrad acquisition labelled 17 mrad misstates the aperture by 43%. A diffraction-limited width inferred using the inverse semi-angle would be 76% too large. Users can recover the correct semi-angle from the exported abTEM request.
+
+
+## Suggested fix
+
+The scripting state builder at `js/scripting.js:124` always returns `S.alpha`. The active pupil in `js/sim.js:180` uses `S.alpha4d` for 4D-STEM. Select the same mode-specific value in the state builder, as the connection metadata already does in `js/connect.js:21`. Leave the beam calculation and conventional STEM settings unchanged.
+
+[Candidate patch](../../patches/05-4d-convergence.patch) · [Before and after checks](../../results/patch_validation.json). Run `make verify-patches` at the audit root to test the combined patch set in a temporary checkout.

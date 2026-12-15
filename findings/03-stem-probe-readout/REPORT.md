@@ -51,3 +51,5 @@ Using this array as the effective point-spread function understates the model wi
 `computeProbe` stores the coherent intensity in `js/sim.js:326–364`. The finite-source Gaussian acts later on the scan image at `js/sim.js:417–418`. `collectData` exports the earlier array as `probe` with units “intensity” (`js/export.js:21`).
 
 Preserve the existing array and mark it as coherent in metadata. Include the source FWHM in Å. Optionally export a second effective probe by blurring a padded copy of the intensity with pixel sigma `sourceSize / (2.355 * sim.probe.dx)`, preserving integrated flux. Keep the scan path unchanged to avoid double blur. Regression tests should verify that the coherent width stays fixed while the effective width grows.
+
+[Candidate patch](../../patches/03-stem-probe-readout.patch) · [Before and after checks](../../results/patch_validation.json). Run `make verify-patches` at the audit root to test the combined patch set in a temporary checkout.

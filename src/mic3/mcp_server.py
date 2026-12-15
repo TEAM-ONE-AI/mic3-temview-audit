@@ -13,6 +13,8 @@ from __future__ import annotations
 import json
 import os
 import traceback
+import sys
+from contextlib import redirect_stdout
 from typing import Any
 
 from mcp.server.mcpserver import MCPServer
@@ -35,7 +37,8 @@ _state: dict[str, Any] = {}
 
 def _instrument() -> Instrument:
     if "inst" not in _state:
-        _state["inst"] = Instrument()
+        with redirect_stdout(sys.stderr):
+            _state["inst"] = Instrument()
     return _state["inst"]
 
 
@@ -117,6 +120,7 @@ def register_hypothesis(hypothesis: dict) -> dict:
 def run_audit_sweep(hypothesis_id: str, point_indices: list[int] | None = None) -> dict:
     """Run the pre-registered sweep on TEM-view (refused unless the hypothesis is registered and unmodified).
     Returns per-point theory vs measurement, sampling exclusions and the verdict."""
+    _registry().require(hypothesis_id)
     runner = SweepRunner(_instrument(), _registry())
     return _compact(runner.run(hypothesis_id, point_indices=point_indices))
 
@@ -153,7 +157,7 @@ def log_literature(question: str, citation: str, passage: str, conditions: str, 
 
 
 def main() -> None:
-    os.chdir(REPO_ROOT)
+    os.chdir(os.environ.get("MIC3_REPLAY_DIR", REPO_ROOT))
     server.run("stdio")
 
 

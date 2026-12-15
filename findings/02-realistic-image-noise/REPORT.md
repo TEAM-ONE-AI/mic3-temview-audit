@@ -62,4 +62,8 @@ At 10 e⁻/Å² the TEM counting example has roughly 0.88 RMS on a mean near one
 
 `js/export.js:14–20` takes the images directly from `sim.tem.img` and `sim.stemImg.img`. Only the renderer supplies the dose-dependent count budget (`js/render2d.js:251–253,356–359`) and samples Poisson noise inside `paint` (line 88). A realistic display can therefore accompany a noise-free recording.
 
-Move the draw into a shared acquisition function. Keep an ideal buffer, draw one calibrated noisy frame per exposure, and use that same frame for display, export and any derived FFT. Avoid drawing again on repaint. Preserve a deterministic seed option and label ideal exports. Check that the ideal mode remains stable and paired RMS falls about tenfold across this 100-fold dose range.
+The pattern branches of `js/export.js:50–54,59–64` similarly forward arrays. The patch draws a fresh ideal counting exposure at export, leaves the simulator buffers intact, recomputes the TEM FFT and derives the virtual image and center of mass from the same noisy 4D cube. Display and export can still be separate draws. The script checks the exported x center of mass directly against that cube.
+
+This is a minimal counting model. For TEM/STEM it assumes normalized incident intensity. Patterns use the full field as illuminated area and unity collection, and 4D uses the scan-cell area. These explicit assumptions are useful for testing independence and dose scaling. A calibrated camera model still needs detector efficiency, illuminated area and gain.
+
+[Candidate patch](../../patches/02-realistic-image-noise.patch) · [Before and after checks](../../results/patch_validation.json). Run `make verify-patches` at the audit root to test the combined patch set in a temporary checkout.

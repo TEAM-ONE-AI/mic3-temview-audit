@@ -35,3 +35,10 @@ We subtract the ideal array at the same settings, take four exposures with 1, 1,
 ## How much it matters
 
 A user averaging four acquisitions gets twice the noise RMS expected for independent exposures. Pair subtraction instead gives a spurious zero noise estimate. If the interface is intended to expose a cached frame, it needs an explicit new-exposure operation or frame identifier so callers can tell.
+
+
+## Suggested fix
+
+In `js/sim.js:1782–1789` the off-axis and Lorentz solvers run only when marked stale. They draw noise inside the solvers (`js/holography.js:115` and `js/lorentz.js:216–220`). The scripting acquisition at `js/scripting.js:196–199` can therefore reuse an earlier noisy buffer. Mark the relevant solver stale before settling each realistic scripted recording. Leave repaint and ideal-mode caching alone. Test normal acquisition steps, including the frame-average check above.
+
+[Candidate patch](../../patches/04-frozen-exposures.patch) · [Before and after checks](../../results/patch_validation.json). Run `make verify-patches` at the audit root to test the combined patch set in a temporary checkout.

@@ -10,6 +10,7 @@ test:
 
 eval:
 	$(PY) -m mic3.evals.run --output results/eval_summary.json
+	$(PY) campaign/plot_eval.py
 
 run:
 	@echo "Dispatching temview-audit with BACKEND=$(BACKEND) MLFLOW_EXPERIMENT_NAME=$(MLFLOW_EXPERIMENT_NAME)"
@@ -25,3 +26,13 @@ multislice:
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMBA_NUM_THREADS=1 $(PY) campaign/check_multislice.py
 
 verify: test eval findings multislice
+
+.PHONY: replay-mcp verify-patches notebook
+replay-mcp:
+	$(PY) campaign/replay_mcp.py
+
+verify-patches:
+	OPENBLAS_NUM_THREADS=1 $(PY) campaign/verify_patches.py
+
+notebook:
+	uv run --extra dev --with nbclient --with ipykernel python campaign/execute_notebook.py

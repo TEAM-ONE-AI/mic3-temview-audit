@@ -59,3 +59,19 @@ def test_nps_ratio_white_vs_blurred():
     b = ndimage.gaussian_filter(w, 1.0)  # PSF sigma 1 px: MTF(0.85 Nyq)^2 ~ exp(-4 pi^2 0.425^2) ~ 8e-4
     assert D.nps_band_ratio(b)["ratio"] < 0.01
     assert math.isnan(D.nps_band_ratio(np.zeros((64, 64)))["ratio"])
+
+
+def test_paired_frame_check_uses_selected_array():
+    from mic3.audit.measures import compute
+    from mic3.instrument.client import Acquisition
+
+    cube = np.arange(64, dtype=float).reshape(2, 2, 4, 4)
+    one = Acquisition({"datacube": cube, "virtual_image": cube.sum(axis=(2, 3))}, {}, "4d")
+    two = Acquisition({k: v.copy() for k, v in one.arrays.items()}, {}, "4d")
+    two.arrays["datacube"][0, 0, 0, :2] = [1, 0]
+    raw = compute("paired_frame_changed", one, two, {"array": "datacube"})
+    derived = compute("paired_frame_changed", one, two, {"array": "virtual_image"})
+    assert raw.value == 1 and raw.extras["changed"] == 2 and derived.value == 0
+    two.arrays["datacube"][0, 0, 0, 0] = np.nan
+    with pytest.raises(ValueError, match="non-finite"):
+        compute("paired_frame_changed", one, two, {"array": "datacube"})

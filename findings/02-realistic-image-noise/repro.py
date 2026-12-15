@@ -115,7 +115,16 @@ for mode, spec, keys in [
         rows.append(dict(mode=mode, specimen=spec, array=key, samples=a.size,
                          pair_changed=pair, ideal_changed=changed))
         if "--check-fix" in sys.argv:
-            assert pair and changed, rows[-1]
+            if mode not in ("oah", "ltem"):  # independent patch 04 covers cached exposures
+                assert pair and changed, rows[-1]
+            if key == "datacube":
+                # In the default unbiased scan CoM must come from the same raw draw.
+                weights = a.astype(float).sum(axis=-2)
+                total = weights.sum(axis=-1)
+                center = np.arange(a.shape[-1]) - a.shape[-1]//2
+                com = np.divide(weights @ center, total, out=np.zeros_like(total), where=total > 0)
+                np.testing.assert_allclose(com * first.meta["calibration"]["detector_mrad_per_px"],
+                                           first.arrays["com_x"], atol=1e-4)
         else:
             assert pair == (mode in ("eds", "eels")), rows[-1]
             assert changed == (mode in ("eds", "eels", "oah", "ltem")), rows[-1]

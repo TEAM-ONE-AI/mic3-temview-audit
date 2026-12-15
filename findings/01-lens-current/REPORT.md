@@ -54,3 +54,5 @@ return pr.Cc * 1e7 * Math.hypot(rel * sE, rel * pr.dVV, 2 * pr.dII);
 ```
 
 This preserves the existing Cc convention for pure energy and voltage fluctuations. The TEM envelope (`js/sim.js:250`) and metadata (`js/export.js:136`) share the helper. Keep the 1/e conversion in `js/abtem.js:38`. Regression check the matched pairs against 75 Å², including the zero-current control.
+
+[Candidate patch](../../patches/01-lens-current.patch) · [Before and after checks](../../results/patch_validation.json). Run `make verify-patches` at the audit root to test the combined patch set in a temporary checkout.

@@ -159,7 +159,7 @@ def log_mlflow(summary: dict) -> str | None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Grounded vs blind audit planners on injected-bug twins.")
-    ap.add_argument("--seeds", type=int, nargs="*", default=[1, 2, 3])
+    ap.add_argument("--seeds", type=int, nargs="*", default=list(range(1, 13)))
     ap.add_argument("--n", type=int, default=256)
     ap.add_argument("--output", type=Path, default=Path("results/eval_summary.json"))
     ap.add_argument("--no-mlflow", action="store_true")

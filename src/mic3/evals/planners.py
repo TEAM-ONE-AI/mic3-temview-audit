@@ -18,10 +18,7 @@ from typing import Any
 from mic3 import physics as P
 from mic3.audit.measures import compute
 
-CIT_INFO = {"source": "valency", "paper_id": "20655146", "url": "https://pubmed.ncbi.nlm.nih.gov/20655146/",
-            "title": "Linear versus non-linear structural information limit in high-resolution transmission electron "
-                     "microscopy", "authors": ["Van Aert, S", "Chen, J H", "Van Dyck, D"], "year": 2010,
-            "doi": "10.1016/j.ultramic.2010.07.001"}
+CIT_NOISE = {'source': 'valency', 'paper_id': '39885260', 'url': 'https://pubmed.ncbi.nlm.nih.gov/39885260/', 'title': 'An applied noise model for scintillation-based CCD detectors in transmission electron microscopy.', 'authors': ['Zietlow, Christian', 'Lindner, Jörg K N'], 'year': 2025, 'doi': '10.1038/s41598-025-85982-4'}
 CIT_THON = {"source": "valency", "paper_id": "32559707", "url": "https://pubmed.ncbi.nlm.nih.gov/32559707/",
             "title": "TEM bright field imaging of thick specimens: nodes in Thon ring patterns",
             "authors": ["Tichelaar, W", "Hagen, W J H", "Gorelik, T E", "Xue, L", "Mahamid, J"], "year": 2020,
@@ -103,9 +100,10 @@ def grounded_specs() -> dict[str, dict[str, Any]]:
         "title": "Eval: independent Poisson noise per exposure",
         "domain": "detector",
         "claim": "Two exposures of the same area have independent Poisson noise: var(a-b)/2 = mean/N_e, N_e = dose px^2.",
-        "citation": CIT_INFO,
-        "passage": "the information limit ... is limited due to partial temporal coherence; diffractogram or Young's "
-                   "fringes",
+        "citation": CIT_NOISE,
+        "passage": "The Poisson noise, arising from the quantized nature of the beam electrons, gets correlated by "
+                   "this convolution, which allows to reconstruct the detector PSF based on the Wiener-Khinchin "
+                   "theorem and the Pearson correlation coefficients under homogeneous illumination conditions.",
         "equation": r"N_\mathrm{eff}=\bar I^2/\mathrm{var}_\mathrm{noise}=D\,p^2",
         "observable_unit": "e-/px",
         "sweep": {"observable": "noise_electrons_per_pixel", "base": {**BASE, "realistic": True, "fov_nm": 20,
