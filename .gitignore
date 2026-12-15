@@ -24,3 +24,6 @@ mlruns/
 .DS_Store
 *.egg-info/
 .mcp.json
+/campaign/scratch/
+/.claude/settings.local.json
+/.codex/

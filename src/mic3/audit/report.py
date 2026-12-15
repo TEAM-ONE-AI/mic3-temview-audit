@@ -39,9 +39,15 @@ def _fmt_args(template: str, args: dict[str, Any]) -> str:
 
 
 def _inline_source(names: tuple[str, ...]) -> str:
+    import sys
+
+    plugins = [m for k, m in sys.modules.items() if k.startswith("mic3.audit.measures_") and m is not None]
     src = []
     for n in names:
-        fn = getattr(ob, n, None) or getattr(physics, n)
+        fn = getattr(ob, n, None) or getattr(physics, n, None) or next(
+            (getattr(m, n) for m in plugins if hasattr(m, n)), None)
+        if fn is None:
+            raise AttributeError(f"inline function '{n}' not found in observables, physics or measures_* plugins")
         src.append(inspect.getsource(fn).rstrip())
     return "\n\n\n".join(src)
 
@@ -163,8 +169,10 @@ def _table(h: Hypothesis, sweeps: dict[str, dict]) -> str:
     pts = h.sweep.points()
     keys = list(h.sweep.grid) or ["(base)"]
     srcs = list(sweeps)
+    absolute = h.tolerance.kind == "abs"
+    label = f"TEM-view residual [{h.observable_unit}]" if absolute else "TEM-view rel. error"
     head = "| " + " | ".join(keys) + f" | theory [{h.observable_unit}] | " + " | ".join(
-        f"{s} [{h.observable_unit}]" for s in srcs) + " | TEM-view rel. error |"
+        f"{s} [{h.observable_unit}]" for s in srcs) + f" | {label} |"
     sep = "|" + "---|" * (len(keys) + 2 + len(srcs))
     rows = [head, sep]
     by = {s: {p["index"]: p for p in sw["points"]} for s, sw in sweeps.items()}
@@ -180,6 +188,8 @@ def _table(h: Hypothesis, sweeps: dict[str, dict]) -> str:
                 cells.append(f"{q['measured']:.5g}{u}" + (" (excl.)" if q["excluded"] else ""))
         tv = by.get("temview", {}).get(i)
         rel = f"{100 * tv['rel_residual']:+.1f} %" if tv and tv.get("rel_residual") is not None else "—"
+        if absolute:
+            rel = f"{tv['residual']:+.5g}" if tv and tv.get("residual") is not None else "—"
         rows.append("| " + " | ".join(vals) + f" | {h.predictions[i]:.5g} | " + " | ".join(cells) + f" | {rel} |")
     return "\n".join(rows)
 
@@ -266,8 +276,7 @@ Pre-registered prediction `{h.prediction_expression}`, tolerance **{h.tolerance.
 
 {impact}
 
-Largest absolute deviation: {s.get('max_abs_residual', float('nan')):.4g} {h.observable_unit};
-largest relative deviation: {100 * (s.get('max_abs_rel_residual') or float('nan')):.1f} %.
+Largest absolute deviation: {s.get('max_abs_residual', float('nan')):.4g} {h.observable_unit}.
 
 ## Suggested fix (optional)
 

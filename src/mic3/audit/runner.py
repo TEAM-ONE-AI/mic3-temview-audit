@@ -180,7 +180,7 @@ class SweepRunner:
         d = self.registry.root / "sweeps" / res.hypothesis_id
         d.mkdir(parents=True, exist_ok=True)
         path = d / f"{res.sweep_id}.json"
-        path.write_text(json.dumps(res.to_dict(), indent=2, default=_json_default) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(_finite_json(res.to_dict()), indent=2, default=_json_default, allow_nan=False) + "\n", encoding="utf-8")
         if self.raw_dir is not None and raw:
             rd = self.raw_dir / res.hypothesis_id
             rd.mkdir(parents=True, exist_ok=True)
@@ -188,6 +188,17 @@ class SweepRunner:
             np.savez_compressed(buf, **raw)
             (rd / f"{res.sweep_id}.npz").write_bytes(buf.getvalue())
         return path
+
+
+def _finite_json(value):
+    """Preserve exclusions while making failed fits readable by strict JSON parsers."""
+    if isinstance(value, dict):
+        return {k: _finite_json(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, np.ndarray)):
+        return [_finite_json(v) for v in value]
+    if isinstance(value, (float, np.floating)) and not math.isfinite(value):
+        return None
+    return value
 
 
 def _json_default(o):
