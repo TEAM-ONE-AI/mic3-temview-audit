@@ -25,7 +25,21 @@ from mic3.instrument.paths import resolve_vendor_paths
 ABERRATION_KEYS = ("A1", "B2", "A2", "A3")
 
 # Baseline knob values applied on reset (before the requested configuration).
-BASELINE_SETTINGS: dict[str, Any] = {"realistic": False, "beam": True, "tilt_x_deg": 0, "tilt_y_deg": 0}
+BASELINE_SETTINGS: dict[str, Any] = {"realistic": False, "beam": True, "tilt_x_deg": 0, "tilt_y_deg": 0,
+                                     # use_preset()/fresh_specimen() do NOT restore these (verified black-box):
+                                     # without them, kV, thickness and EELS hardware knobs leak between points.
+                                     # Values = factory defaults of a fresh temview_kit session.
+                                     "kV": 200, "thickness_nm": 15,
+                                     "eels_range": "core", "eels_beta_mrad": 20, "eels_current_pA": 100,
+                                     "eels_source": "profile", "eels_detector": "ccd", "dual_eels": False,
+                                     "eels_probe": None,
+                                     # probe/STEM knobs leak too (verified 2026-12-15); `specimen` (even the same
+                                     # one) restores that specimen's default fov, `holder="room"` restores T.
+                                     "specimen": "au", "dose": 400, "holder": "room", "convergence_mrad": 22,
+                                     "detector": "haadf", "camera_length_mm": 1000}
+# Defocus is stored per mode family and Cs_um survives use_preset (and can only be set with the corrector on).
+FACTORY_DEFOCUS_NM: dict[str, float] = {"stem": 0, "tem": -4}
+FACTORY_CS_UM = 5
 
 
 def split_config(config: dict[str, Any]) -> tuple[dict, dict, dict]:
@@ -138,6 +152,10 @@ class Instrument:
     def reset(self, preset: str | None = None) -> None:
         """Preset profile, pristine specimen, zero residual aberrations, noise-free detectors."""
         tem = self.tem
+        tem.set(corrector=True)
+        tem.aberrations(Cs_um=FACTORY_CS_UM)
+        for fam_mode, df in FACTORY_DEFOCUS_NM.items():
+            tem.set(mode=fam_mode, defocus_nm=df)
         tem.use_preset(preset or self.preset)
         tem.fresh_specimen()
         tem.set(**BASELINE_SETTINGS)

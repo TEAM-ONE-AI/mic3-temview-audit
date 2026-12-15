@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from mic3.data import resolve_data_dir
-from mic3.evals.run import run_smoke_eval
+from mic3.evals.run import evaluate, mean_ci95
 from mic3.provenance import ProvenanceRecord, export_markdown, log_provenance
 from mic3.safety import DoseBudget, SafetyBounds, SafetyViolation
 
@@ -46,8 +46,10 @@ def test_resolve_data_dir_env(tmp_path: Path, monkeypatch):
     assert resolve_data_dir() == tmp_path.resolve()
 
 
-def test_smoke_eval_deterministic():
-    a = run_smoke_eval(seed=7, n_tasks=6)
-    b = run_smoke_eval(seed=7, n_tasks=6)
-    assert a == b
-    assert a["unit"] == "nm"
+def test_eval_grounded_beats_blind_on_one_seed():
+    s = evaluate([1], n=256)
+    g, b = s["arms"]["grounded"], s["arms"]["blind"]
+    assert g["valid_hypothesis_rate"] == 1.0 and b["valid_hypothesis_rate"] == 0.0
+    assert g["false_positive_rate"]["mean"] == 0.0
+    assert g["detection_rate"]["mean"] >= 0.85
+    assert mean_ci95([1.0, 1.0])[1] == 0.0

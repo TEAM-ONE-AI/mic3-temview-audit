@@ -16,7 +16,7 @@ from mic3.audit.hypothesis import Hypothesis, Registry
 from mic3.audit.measures import MEASURES
 from mic3.audit.runner import load_sweep
 from mic3.instrument import observables as ob
-from mic3.instrument.client import BASELINE_SETTINGS
+from mic3.instrument.client import BASELINE_SETTINGS, FACTORY_CS_UM, FACTORY_DEFOCUS_NM
 from mic3.instrument.paths import REPO_ROOT
 
 FINDINGS_DIR = Path("findings")
@@ -88,6 +88,9 @@ H = 6.62607015e-34; M0 = 9.1093837015e-31; E_CHARGE = 1.602176634e-19; C_LIGHT =
 
 def configure(tem, cfg):
     """Deterministic baseline, then profile overrides, mode, settings and residual aberrations."""
+    tem.set(corrector=True); tem.aberrations(Cs_um={FACTORY_CS_UM!r})
+    for _m, _df in {FACTORY_DEFOCUS_NM!r}.items():
+        tem.set(mode=_m, defocus_nm=_df)
     tem.use_preset(cfg.get("preset", "generic200")); tem.fresh_specimen()
     tem.set(**{BASELINE_SETTINGS!r})
     tem.aberrations(A1=(0, 0), B2=(0, 0), A2=(0, 0), A3=(0, 0))

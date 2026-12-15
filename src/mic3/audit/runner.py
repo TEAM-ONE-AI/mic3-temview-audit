@@ -80,6 +80,10 @@ def _sampling_exclusion(h: Hypothesis, k: float | None, extras: dict[str, Any]) 
 
 
 def judge(h: Hypothesis, p: PointResult) -> None:
+    if not p.excluded and p.measured is not None and math.isinf(p.measured):
+        # an infinite observable (e.g. zero noise variance between exposures) is a measured failure, not a glitch
+        p.residual, p.rel_residual, p.passed = math.inf, math.inf, False
+        return
     if p.excluded or p.measured is None or not math.isfinite(p.measured):
         p.passed = None
         if not p.excluded:
