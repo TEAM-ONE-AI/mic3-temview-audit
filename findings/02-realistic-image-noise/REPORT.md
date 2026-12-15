@@ -1,7 +1,7 @@
 # Finding: Realistic TEM and HAADF-STEM exports omit shot noise on gold
 
-**Team:** MIC3 temview-audit  
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`  
+**Team:** MIC3 temview-audit<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
 **Registrations:** `H-shot-noise-is-independent-betwee-cdaf29e6`, `H-realistic-tem-stem-images-carry--49dc49e4`.
 
 ## Reproduce
@@ -40,3 +40,9 @@ Other modes provide a positive control. The registered variance–mean sweep `H-
 ## How much it matters
 
 At 10 e⁻/Å² the TEM counting example has roughly 0.88 RMS on a mean near one. The exported images give zero frame noise. Students using these arrays to estimate exposure requirements or the benefit of averaging can infer unlimited precision. This finding concerns the kit image arrays only.
+
+## Suggested fix
+
+`js/export.js:14–20` takes the images directly from `sim.tem.img` and `sim.stemImg.img`. Only the renderer supplies the dose-dependent count budget (`js/render2d.js:251–253,356–359`) and samples Poisson noise inside `paint` (line 88). A realistic display can therefore accompany a noise-free recording.
+
+Move the draw into a shared acquisition function. Keep an ideal buffer, draw one calibrated noisy frame per exposure, and use that same frame for display, export and any derived FFT. Avoid drawing again on repaint. Preserve a deterministic seed option and label ideal exports. Check that the ideal mode remains stable and paired RMS falls about tenfold across this 100-fold dose range.

@@ -1,7 +1,7 @@
 # Finding: Current instability is overweighted in the TEM temporal envelope
 
-**Team:** MIC3 temview-audit  
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`  
+**Team:** MIC3 temview-audit<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
 **Registration:** `H-lens-current-focal-spread-term-c-4235ed23`, absolute tolerance 75 Å².
 
 ## Reproduce
@@ -44,3 +44,13 @@ All nine nonzero points fail. The identical 200 kV control gives 0 Å². Fit err
 ## How much it matters
 
 At 300 kV the matched pair differs by 19.11 Å RMS and loses about 37% of the first-ring amplitude in the propagation control. In the current-dominated limit the stability budget overweights current by 22.7%, inflating the information-limit spacing by 10.8%. The effect shrinks when energy spread dominates.
+
+## Suggested fix
+
+In `js/profile.js:47–51`, `focalSpread` multiplies the whole square root by `rel`. Move the factor onto the voltage and energy terms and update the equation comment.
+
+```js
+return pr.Cc * 1e7 * Math.hypot(rel * sE, rel * pr.dVV, 2 * pr.dII);
+```
+
+This preserves the existing Cc convention for pure energy and voltage fluctuations. The TEM envelope (`js/sim.js:250`) and metadata (`js/export.js:136`) share the helper. Keep the 1/e conversion in `js/abtem.js:38`. Regression check the matched pairs against 75 Å², including the zero-current control.

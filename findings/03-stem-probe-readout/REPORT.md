@@ -1,7 +1,7 @@
 # Finding: The STEM probe export omits the effective source width without labelling the distinction
 
-**Team:** MIC3 temview-audit  
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`  
+**Team:** MIC3 temview-audit<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
 **Registration:** `H-stem-probe-fwhm-grows-with-the-e-a6255d74`, 10% relative tolerance.
 
 ## Reproduce
@@ -45,3 +45,9 @@ We measure connected half-maximum area as an equivalent diameter using 8× Fouri
 ## How much it matters
 
 Using this array as the effective point-spread function understates the model width by 0.35 Å at 0.7 Å source size and by 2.60 Å at 3 Å. This affects resolution estimates and deconvolution. The measured invariance is independent of the assumed source shape.
+
+## Suggested fix
+
+`computeProbe` stores the coherent intensity in `js/sim.js:326–364`. The finite-source Gaussian acts later on the scan image at `js/sim.js:417–418`. `collectData` exports the earlier array as `probe` with units “intensity” (`js/export.js:21`).
+
+Preserve the existing array and mark it as coherent in metadata. Include the source FWHM in Å. Optionally export a second effective probe by blurring a padded copy of the intensity with pixel sigma `sourceSize / (2.355 * sim.probe.dx)`, preserving integrated flux. Keep the scan path unchanged to avoid double blur. Regression tests should verify that the coherent width stays fixed while the effective width grows.

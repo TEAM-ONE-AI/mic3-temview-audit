@@ -44,5 +44,9 @@ def check(inst, fov, preset):
 if __name__ == "__main__":
     with Instrument() as inst:
         rows = [check(inst, fov, preset) for fov, preset in [(10, "quick"), (14, "quick"), (14, "full")]]
+    for row in rows:
+        assert abs(row["matched_ratio"] - 1) < .001, row
+        assert abs(row["exported_ratio"] - row["narrow_ring_prediction"]) < .005, row
+    assert np.ptp([row["exported_ratio"] for row in rows]) < .002
     print(json.dumps(rows, indent=2))
     Path("results/audit/multislice.json").write_text(json.dumps(rows, indent=2)+"\n")
