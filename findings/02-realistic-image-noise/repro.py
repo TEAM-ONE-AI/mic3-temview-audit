@@ -1,4 +1,5 @@
 """Standalone black-box replay. Pass --write to regenerate data.json and figure.png."""
+from contextlib import redirect_stdout
 import json
 import math
 import os
@@ -15,7 +16,8 @@ if kit.is_dir():
     sys.path.insert(0, str(kit))
 if (vendor / "TEM-view").is_dir():
     os.environ.setdefault("TEMVIEW_ROOT", str(vendor / "TEM-view"))
-import temview_kit as tk
+with redirect_stdout(sys.stderr):
+    import temview_kit as tk
 
 
 def save(rows):
@@ -47,7 +49,9 @@ def rms(a, b):
     return float(np.std(a.astype(float) - b)/np.sqrt(2))
 
 
-tem = tk.connect()
+# The kit announces its automatic first-run patch on stdout.
+with redirect_stdout(sys.stderr):
+    tem = tk.connect()
 tem.use_preset("generic200")
 rng = np.random.default_rng(39)
 rows = []

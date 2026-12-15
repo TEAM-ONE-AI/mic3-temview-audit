@@ -5,7 +5,7 @@ Machine Learning for Microscopy Hackathon 3 (Dec 15–17, 2026) — Challenge 4 
 
 ## Results
 
-The audit retained **three findings from 17 registered hypotheses**. Each report includes a kit example, a standalone replay, measured data, a figure and a proposed source change. No vendor files were changed.
+The audit retained **three findings from 17 registered hypotheses**. Each report includes a kit example, a standalone replay, measured data, a figure and a proposed source change. Suggested fixes are documented only.
 
 | Finding | Evidence | Consequence |
 |---|---|---|
@@ -65,7 +65,7 @@ The ± values are descriptive normal-approximation half-widths over just three s
 
 ## Reproduce
 
-Use Python 3.13, Node.js, Git, Make and uv. Start from the repository root. Skip the clone commands if the pinned vendor checkouts are already present.
+Use Python 3.13, Node.js, Git, Make and uv. Start from the repository root. Skip the clone commands if the pinned vendor checkouts are already present. The kit automatically applies its scripted-damage timing patch on first connection. Use a writable, dedicated checkout. The audit was replayed from a clean pin with this standard kit behavior.
 
 ```bash
 mkdir -p data/vendor

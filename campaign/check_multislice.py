@@ -1,4 +1,6 @@
 """Independent propagation control for finding 01. Run from repository root on CPU."""
+from contextlib import redirect_stdout
+import sys
 import json
 from pathlib import Path
 
@@ -42,7 +44,7 @@ def check(inst, fov, preset):
 
 
 if __name__ == "__main__":
-    with Instrument() as inst:
+    with redirect_stdout(sys.stderr), Instrument() as inst:
         rows = [check(inst, fov, preset) for fov, preset in [(10, "quick"), (14, "quick"), (14, "full")]]
     for row in rows:
         assert abs(row["matched_ratio"] - 1) < .001, row
