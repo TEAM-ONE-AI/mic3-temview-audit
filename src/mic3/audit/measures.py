@@ -345,3 +345,18 @@ def catalogue() -> list[dict]:
     return [{"name": m.name, "unit": m.unit, "description": m.description, "modes": list(m.modes),
              "needs_reference": m.needs_reference, "needs_second_exposure": m.needs_second_exposure,
              "required_args": list(m.required_args)} for m in MEASURES.values()]
+
+
+def _load_plugins() -> None:
+    """Import mic3.audit.measures_<domain> modules so domain teams can add measures without editing this file."""
+    import importlib
+    import pkgutil
+
+    import mic3.audit as pkg
+
+    for mod in pkgutil.iter_modules(pkg.__path__):
+        if mod.name.startswith("measures_"):
+            importlib.import_module(f"mic3.audit.{mod.name}")
+
+
+_load_plugins()
