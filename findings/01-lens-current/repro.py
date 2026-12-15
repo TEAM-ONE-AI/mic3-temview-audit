@@ -22,15 +22,16 @@ with redirect_stdout(sys.stderr):
 
 def save(rows):
     print(json.dumps(rows, indent=2, allow_nan=False))
-    if "--write" not in sys.argv:
+    if "--write" not in sys.argv or "--check-fix" in sys.argv:
         return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     (HERE / "data.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
-    fig, ax = plt.subplots(figsize=(7.4, 4.2), layout="constrained")
+    fig, (ax, right) = plt.subplots(1, 2, figsize=(11, 4.1), layout="constrained")
     ax.grid(alpha=.2)
     plot(ax, rows)
+    panel(right, rows)
     ax.legend(frameon=False)
     fig.savefig(HERE / "figure.png", dpi=180)
 
@@ -123,7 +124,21 @@ def plot(ax, rows):
         ax.scatter([p["ppm"] for p in pts], [p["alternative_A2"] for p in pts], color=color, marker="x", s=95)
     ax.axhline(0, color="black", ls="--", label="Matched prediction")
     ax.set(xlabel="RMS current instability (ppm)", ylabel="Excess focal variance (Å²)",
-           title="Matched lens settings • image fits (●) and extra-factor model (×)")
+           title="A   Image fits (●) vs extra-factor model (×)")
+
+
+def panel(ax, rows):
+    # The companion file is generated independently by campaign/check_multislice.py.
+    check = json.loads((HERE / "graphene.json").read_text())
+    values = [check["matched_ratio"], check["exported_ratio"]]
+    ax.barh([1, 0], values, height=.54, color=["#167769", "#c94823"])
+    for y, v in zip([1, 0], values):
+        ax.text(v-.03, y, f"{v:.3f}", va="center", ha="right", color="white", weight="bold")
+    ax.set(yticks=[0, 1], yticklabels=["Exported", "Matched"], xlim=(0, 1.05), ylim=(-.65, 1.55),
+           xlabel="Graphene first-ring amplitude relative to reference",
+           title="B   abTEM at 300 kV · 10 ppm")
+    ax.text(.99, 0, f"−{100*(1-values[1]):.1f}%", ha="right", va="center", color="#a4391b",
+            fontsize=15, weight="bold")
 
 
 # The kit announces its automatic first-run patch on stdout.
@@ -158,5 +173,8 @@ for kv in [80, 200, 300]:
         rows.append(dict(kV=kv, ppm=ppm, dVV=voltage, kmax_invA=limit, excess_A2=fit["c1"],
                          fit_se_A2=fit["c1_err"], alternative_A2=alt,
                          reported_rms_A=a.meta["optics"]["focal_spread_A"], matched_rms_A=spread))
-        assert abs(fit["c1"]-alt) < max(.05*alt, 1), rows[-1]
+        if "--check-fix" in sys.argv:
+            assert abs(fit["c1"]) <= 75 and abs(rows[-1]["reported_rms_A"]-spread) < .01, rows[-1]
+        else:
+            assert abs(fit["c1"]-alt) < max(.05*alt, 1), rows[-1]
 save(rows)

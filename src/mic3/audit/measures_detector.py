@@ -171,3 +171,21 @@ def _nps(acq, ref, a):
 
 
 FUNCTIONS["noise_excess_factor_poisson"] = lambda dqe=1.0: 1.0 / math.sqrt(dqe)
+
+
+@measure("paired_frame_changed", "1",
+         "Indicator that independent realistic frames differ at native precision. Includes the raw 4D cube.",
+         needs_second_exposure=True, required_args=("array",),
+         repro="tem.step(1)\nsecond = tem.acquire()\n"
+               "value = float(not np.array_equal(acq.arrays[{array}], second.arrays[{array}]))")
+def _frame_changed(acq, ref, a):
+    key = a["array"]
+    first, second = acq.arrays[key], ref.arrays[key]
+    if first.shape != second.shape or not np.isfinite(first).all() or not np.isfinite(second).all():
+        raise ValueError("Invalid pair geometry or non-finite signal")
+    if np.ptp(first) == 0:
+        raise ValueError("No intensity range for the exposure check")
+    return MeasureResult(float(not np.array_equal(first, second)), "1",
+                         extras={"array": key, "samples": first.size,
+                                 "changed": int(np.count_nonzero(first != second)),
+                                 "pair_rms": float(np.std(first.astype(float) - second) / np.sqrt(2))})

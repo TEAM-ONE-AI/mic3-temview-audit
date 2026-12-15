@@ -22,15 +22,16 @@ with redirect_stdout(sys.stderr):
 
 def save(rows):
     print(json.dumps(rows, indent=2, allow_nan=False))
-    if "--write" not in sys.argv:
+    if "--write" not in sys.argv or "--check-fix" in sys.argv:
         return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     (HERE / "data.json").write_text(json.dumps(rows, indent=2, allow_nan=False) + "\n")
-    fig, ax = plt.subplots(figsize=(7.4, 4.2), layout="constrained")
+    fig, (ax, right) = plt.subplots(1, 2, figsize=(11, 4.1), layout="constrained")
     ax.grid(alpha=.2)
     plot(ax, rows)
+    panel(right, rows)
     ax.legend(frameon=False)
     fig.savefig(HERE / "figure.png", dpi=180)
 
@@ -40,7 +41,7 @@ def plot(ax, rows):
                               ("export_A", "Exported probe", "s--")]:
         ax.plot([p["source_A"] for p in rows], [p[key] for p in rows], style, label=label)
     ax.set(xlabel="Effective source FWHM (Å)", ylabel="Probe intensity FWHM (Å)",
-           title="Silicon at 200 kV • 25 mrad semi-angle")
+           title="A   Probe width · 200 kV, 25 mrad")
 
 
 def width(im, px):
@@ -60,6 +61,17 @@ def model(s, n):
     return width(np.fft.fftshift(blurred.real), px)
 
 
+def panel(ax, rows):
+    x = [r["source_A"] for r in rows]
+    sd = [r["image_sd"] for r in rows]
+    ax.plot(x, sd, "o-", color="#167769")
+    ax.set(xlabel="Effective source FWHM (Å)", ylabel="Image standard deviation (a.u.)",
+           ylim=(.04, .09), title="B   The silicon scan loses contrast")
+    ax.grid(alpha=.2)
+    ax.annotate(f"{100*(1-sd[-1]/sd[0]):.0f}% lower SD", xy=(x[-1], sd[-1]), xytext=(1.65, .077),
+                arrowprops=dict(arrowstyle="->", color="#167769"), color="#126554", weight="bold")
+
+
 # The kit announces its automatic first-run patch on stdout.
 with redirect_stdout(sys.stderr):
     tem = tk.connect()
@@ -73,6 +85,9 @@ for s in [.05, .2, .4, .7, 1, 1.5, 2, 3]:
     tem.set_profile(dict(tem.profile(), sourceSize=s))
     assert tem.profile()["sourceSize"] == s
     shot = tem.acquire()
+    if "--check-fix" in sys.argv:
+        assert shot.meta["calibration"].get("probe_kind") == "coherent", "unlabelled probe"
+        assert shot.meta["calibration"]["source_fwhm_A"] == s
     probe = shot.arrays["probe"]
     if not rows:
         first = probe.copy()

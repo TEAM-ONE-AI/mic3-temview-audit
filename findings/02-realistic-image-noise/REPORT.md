@@ -1,4 +1,4 @@
-# Finding: Realistic TEM and HAADF-STEM exports omit shot noise on gold
+# Finding: Six realistic acquisition modes export the ideal signal
 
 **Team:** MIC3 temview-audit<br>
 **TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
@@ -6,7 +6,7 @@
 
 ## Reproduce
 
-Run `python repro.py` for the six exposure pairs and seeded counting controls. The following prints the public setting description and a zero difference.
+Run `python repro.py` for the dose sweep, seeded controls and a ten-mode comparison. The following prints the public setting description and a zero difference.
 
 ```python
 import numpy as np
@@ -35,11 +35,28 @@ The setting promises “shot noise and real detectors”. [Grob et al. (2013)](h
 
 All 50,176 pixels are identical between exposures and to the corresponding ideal image in every row. There is no intervening reset between real exposures. The control RMS agrees with the counting prediction within 1%. Native 0.357 Å pixels are compared directly without Fourier filtering or resampling. A gain or detector MTF can change the RMS in arbitrary units. The decisive observation is exact equality, independent of gain. The registered excess factor is zero, outside 1.195 ± 50%. We make no quantitative DQE or MTF claim from a zero residual.
 
-Other modes provide a positive control. The registered variance–mean sweep `H-detector-noise-variance-is-propo-00b9e378` returns slopes of 1.025 for EELS and 1.073 for EDS. We exclude evolving specimens from the paired inference because damage can also change the image.
+### A ten-mode check separates missing noise from repeated noise
+
+At 200 kV and 100 e⁻/Å² we compare realistic arrays to both an ideal acquisition and a second realistic acquisition after a time step. Registrations `H-independent-realistic-exposures--*` extend the variance–mean screen `H-detector-noise-variance-is-propo-00b9e378`. Slopes below are from that single-frame screen. An absent residual has no defined slope.
+
+| Mode and specimen | Export | Real vs ideal | Real vs repeat | Slope |
+|---|---|---|---|---:|
+| TEM, Au | image | identical | identical | — |
+| HAADF-STEM, Au | image | identical | identical | — |
+| SAED, Au | pattern | identical | identical | — |
+| CBED, Si | pattern | identical | identical | — |
+| 4D-STEM, Au | raw cube and virtual image | identical | identical | — |
+| Ronchigram, Au | pattern | identical | identical | — |
+| Holography, Au | hologram | changed | identical | 0.998 |
+| Lorentz TEM, Au setting | image | changed | identical | 1.029 |
+| EELS, Si | spectrum | changed | changed | 1.025 |
+| EDS, SrTiO₃ | spectrum | changed | changed | 1.073 |
+
+The raw cube check compares 6,553,600 values. The earlier variance–mean screen used the 1,600-value virtual image. [Finding 04](../04-frozen-exposures/REPORT.md) tests the two repeated noisy frames separately. EELS and EDS pass both screens. Neither test establishes a complete detector model.
 
 ## How much it matters
 
-At 10 e⁻/Å² the TEM counting example has roughly 0.88 RMS on a mean near one. The exported images give zero frame noise. Students using these arrays to estimate exposure requirements or the benefit of averaging can infer unlimited precision. This finding concerns the kit image arrays only.
+At 10 e⁻/Å² the TEM counting example has roughly 0.88 RMS on a mean near one. The exported images give zero frame noise. Students using these arrays to estimate exposure requirements or the benefit of averaging can infer unlimited precision. Diffraction integration and 4D virtual-detector measurements also lose all counting uncertainty in these exports. Absolute count calibration for those arrays is unspecified.
 
 ## Suggested fix
 

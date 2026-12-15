@@ -64,5 +64,93 @@
     "ideal_max_difference": 0.0,
     "poisson_rms": 0.019850739051878185,
     "expected_rms": 0.020014056764462315
+  },
+  {
+    "mode": "tem",
+    "specimen": "au",
+    "array": "image",
+    "samples": 50176,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "stem",
+    "specimen": "au",
+    "array": "image",
+    "samples": 50176,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "diff",
+    "specimen": "au",
+    "array": "pattern",
+    "samples": 65536,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "cbed",
+    "specimen": "si",
+    "array": "pattern",
+    "samples": 65536,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "4d",
+    "specimen": "au",
+    "array": "datacube",
+    "samples": 6553600,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "4d",
+    "specimen": "au",
+    "array": "virtual_image",
+    "samples": 1600,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "ronch",
+    "specimen": "au",
+    "array": "pattern",
+    "samples": 65536,
+    "pair_changed": false,
+    "ideal_changed": false
+  },
+  {
+    "mode": "oah",
+    "specimen": "au",
+    "array": "hologram",
+    "samples": 50176,
+    "pair_changed": false,
+    "ideal_changed": true
+  },
+  {
+    "mode": "ltem",
+    "specimen": "au",
+    "array": "image",
+    "samples": 262144,
+    "pair_changed": false,
+    "ideal_changed": true
+  },
+  {
+    "mode": "eels",
+    "specimen": "si",
+    "array": "spectrum",
+    "samples": 2048,
+    "pair_changed": true,
+    "ideal_changed": true
+  },
+  {
+    "mode": "eds",
+    "specimen": "sto",
+    "array": "spectrum",
+    "samples": 2000,
+    "pair_changed": true,
+    "ideal_changed": true
   }
 ]
