@@ -5,13 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mic3-temview-audit"
 version = "0.1.0"
-description = "MIC Hackathon 3 — 3.9 Literature-Grounded TEM-view Physics Audit"
+description = "MIC Hackathon 3 — Literature-Grounded AI Agent for TEM-view Physics Validation"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
   "scipy>=1.11",
   "matplotlib>=3.8",
+  "mcp>=1.0",
+  "abtem>=1.0",
+  "ase>=3.22",
 ]
 
 [project.optional-dependencies]
@@ -21,3 +24,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["data", "runs", "results", "mlruns", ".venv", ".git"]
