@@ -10,7 +10,7 @@ def summarize(directory):
     lines = ["# Open audit", "", "Every listed submission is a candidate until independently checked.",
              "A repeated metric alone does not establish a defect.", ""]
     for path in sorted(directory.glob("*.json"), key=lambda f:(f.name=="pilot.json", f.name)):
-        if path.name=="scorecard.json":
+        if path.name in ("scorecard.json","adjudication.json"):
             continue
         stats=verify(path)
         run=json.loads(path.read_text())

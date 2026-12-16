@@ -78,9 +78,11 @@ def _line(proc, deadline):
     raise ValueError("Worker message too long")
 
 
-def execute(code, call, timeout=100, legacy_json=False):
+def execute(code, call, timeout=100, legacy_json=False, legacy_scope=False):
     calls = []
     cmd = [sys.executable, "-I", "-B", str(Path(__file__).with_name("worker.py").resolve())]
+    if legacy_scope:
+        cmd.append("--legacy-scope")
     if legacy_json:
         cmd.append("--legacy-json")
     env = dict(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", LC_ALL="C.UTF-8")

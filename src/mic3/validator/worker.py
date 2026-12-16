@@ -64,6 +64,8 @@ if __name__ == "__main__":
     send("ready")
     code = json.loads(sys.stdin.readline())
     scope = dict(np=np, scipy=scipy, tem=Client())
+    if "--legacy-scope" not in sys.argv:
+        scope.update(fft=fft, ndimage=ndimage, optimize=optimize, signal=signal, special=special, stats=stats)
     stream = io.StringIO()
     result = {}
     with contextlib.redirect_stdout(stream), contextlib.redirect_stderr(stream):

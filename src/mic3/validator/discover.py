@@ -109,7 +109,7 @@ def dispatch(run, req, meter):
     if action == "finish":
         return {"finished":True}
     if action == "valency_search" and run["arm"] == "live":
-        if sum("papers" in t["result"] for t in turns) >= 5:
+        if sum("papers" in t["result"] for t in turns) >= run.get("search_limit",5):
             raise ValueError("Search limit")
         if "paper_id" in req:
             if req["paper_id"] not in papers:

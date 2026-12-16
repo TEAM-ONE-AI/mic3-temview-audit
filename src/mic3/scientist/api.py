@@ -24,7 +24,7 @@ def key(name="CLAUDE_API_KEY"):
     raise RuntimeError(f"Set {name} for this run")
 
 
-def charge(ticket, amount, path=LEDGER):
+def charge(ticket, amount, path=LEDGER, limit=LIMIT):
     import fcntl
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_suffix(".lock").open("a") as lock:
@@ -32,8 +32,8 @@ def charge(ticket, amount, path=LEDGER):
         entries = json.loads(path.read_text()) if path.exists() else {}
         new = ticket not in entries
         entries[ticket] = amount
-        if new and sum(entries.values()) > LIMIT:
-            raise RuntimeError("Shared $40 local spending limit would be exceeded")
+        if new and sum(entries.values()) > limit:
+            raise RuntimeError(f"Shared ${limit/1e6:g} local spending limit would be exceeded")
         temp = path.with_suffix(".tmp")
         temp.write_text(json.dumps(entries, indent=2))
         temp.replace(path)
