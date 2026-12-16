@@ -44,3 +44,18 @@ replay-scientist:
 .PHONY: remeasure
 remeasure:
 	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PY) campaign/remeasure.py
+
+.PHONY: open-replay open-score
+open-replay:
+	$(PY) -m mic3.validator.replay --execute
+
+open-score:
+	$(PY) campaign/open_score.py
+
+.PHONY: open-checks
+open-checks:
+	OPENBLAS_NUM_THREADS=1 $(PY) campaign/open_checks.py
+
+.PHONY: open-patches
+open-patches:
+	OPENBLAS_NUM_THREADS=1 $(PY) campaign/replay_open_patches.py

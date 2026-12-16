@@ -15,7 +15,10 @@ if __name__ == "__main__":
     p.add_argument("--arms", nargs="+", choices=["none","live"], default=["none","live"])
     p.add_argument("--directory", type=Path, default=Path("runs/open"))
     p.add_argument("--workers", type=int, choices=range(1,7), default=1)
+    p.add_argument("--fix-confirmed", action="store_true", help="Run the independent gates and paid fixer after all six seals")
     args = p.parse_args()
+    if args.fix_confirmed and (set(args.models)!=set(RATES) or set(args.arms)!={"live","none"}):
+        p.error("Phase B requires a complete six-run matrix")
     key()
     if "live" in args.arms:
         key("VALENCY_TOKEN")
@@ -30,3 +33,7 @@ if __name__ == "__main__":
         futures=[pool.submit(investigate,*job) for job in jobs]
         for future in futures:
             future.result()
+    from mic3.validator.evaluate import advance, summarize
+    rows = summarize(args.directory)
+    if args.fix_confirmed:
+        advance(args.directory, rows)

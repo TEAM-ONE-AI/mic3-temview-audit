@@ -1,32 +1,24 @@
 # PhysAudit · Can an AI scientist tell when its microscope is wrong?
 
-**Five reproducible discrepancies, 28 registered hypotheses and 107 passing control measurements preserved after patching.** The most consequential optics error reduces graphene first-ring amplitude by 37% in a matched abTEM comparison. A second experiment shows why a realistic-looking noise pattern can still give the wrong answer when a student averages frames.
+Claude independently rediscovered two TEM-view defects using **206 acquisitions across six open-ended investigations**. It wrote its own Python, tested physical predictions and submitted reproductions. Only after the evidence was locked did a separate Claude session see simulator source. The two generated patches each passed the relevant physical test and all 107 regression controls.
 
-[Executed notebook](notebooks/reproduce.ipynb) · [Patch validation](results/patch_validation.json) · [Issue drafts](issues) · [Valency decision log](provenance/PROVENANCE.md) · [MCP replay](results/mcp_replay.json)
+[**Run the open audit**](OPEN_AUDIT.md) · [Executed notebook](notebooks/reproduce.ipynb) · [Model reports](results/validator/REPORT.md) · [Valency evidence](provenance/PROVENANCE.md) · [Original five fixes](results/patch_validation.json)
 
-## What Claude decided
+![Comparison of independent investigators with and without Valency search](results/validator/comparison.png)
 
-We gave Claude a virtual microscope, a menu of calibrated experiments and **20 acquisitions**. It chose settings, registered numerical predictions, saw the results and chose follow-ups. It had no access to the simulator source, our reports or the answer key. A local controller queried Valency MCP on Claude’s behalf. This is a retrospective test of independent diagnosis on TEM-view, using experiments designed during the original audit.
+## From a failed prediction to a tested patch
 
-[**Read the experiment log**](results/scientist/REPORT.md) · [**Run your own auditor**](SCIENTIST.md) · [Sonnet’s live trace](results/scientist/sonnet-audit-live.json)
+[Opus with live Valency](results/validator/opus-live.json) observed a 16% discrepancy in focal spread. It registered a follow-up that isolated lens current, wrote the acquisition script and measured **2,793 Å against 2,400 Å predicted**. The abstract explained why chromatic aberration matters. The current coefficient came from the model’s derivation. A fresh session located the extra factor at `js/profile.js:51`. Its [one-line patch](results/validator/locks/01/candidate.patch) removed the discrepancy. Independent image fits also passed.
 
-**One decision you can replay.** Sonnet measured 2,036 Å² excess focal variance at 200 kV and 7.5 ppm, against a prediction of zero. It dropped further lattice tests after three passes and increased the current fluctuation to 10 ppm. The excess rose to 3,616 Å², close to the 3,620 Å² expected by scaling its first observation quadratically. When it needed a definition of source broadening, it searched Valency again. It tested 0.4 and 2 Å source widths, then added 0.05 Å after the exported probe stayed fixed. [Literature and decision record](provenance/PROVENANCE.md#29-sonnet-55-live-audit-turn-3-does-the-stem-probe-definition-include-the-source-distribution)
+[Fable without search](results/validator/fable-none.json) showed why scientists need to withdraw claims. An EELS thickness slope of 0.651 looked wrong. After Fable reduced the current to avoid saturation, the slope recovered to 0.989, close to the predicted 1.
 
-### How many issues did each model report and substantiate?
+Each model had the official challenge brief, public instrument metadata, 18 turns and 50 acquisitions. No experiment menu or old findings entered the discovery prompt. **All six reports reproduced. Five metrics passed an independent physics control.** The sixth detected genuinely identical images with a statistic that also responded to specimen texture. Both arms found three supported core claims. One run per cell cannot establish a Valency advantage or rank the models. The [detector fixer](results/validator/locks/02/fix.json) initially failed the broader suite. A second session given the full six-mode requirements produced the [passing patch](results/validator/locks/02/expanded.patch).
 
-Each cell shows two separate runs on the same TEM-view revision. Each run could identify up to five previously confirmed discrepancies.
+The matrix cost **$10.69** in Claude tokens. Including the pilot and three correction sessions brings the open audit to **$12.51**. Run `make open-replay` on Linux to reproduce the recorded analyses without credentials. [Full methods, fresh paid runs and limitations](OPEN_AUDIT.md)
 
-| Model | Without search | Live Valency MCP | What differed |
-|---|---:|---:|---|
-| Sonnet 5.5 | 4, 3 | 4, 4 | Missed 02 in the second run without search |
-| Opus 5.5 | 4, 4 | 4, 4 | Also suggested a fit bias once. We withheld it. |
-| Fable 5.2 | 3, 4 | 4, 4 | Missed 02 in the first run without search |
+## Original physics investigation
 
-Every run identified **01, 03 and 05**. Ten also found **02**. None established **04**. This gives 24 supported diagnoses with retrieval and 22 without, across six runs each. Two runs per condition cannot establish a retrieval advantage. Five broad runs needed a report-only retry after hitting the output limit. The record preserves failed calls and their cost. All 33 runs, including synthetic tests and pilots, cost an estimated **$14.22** in Claude tokens.
-
-On six blind synthetic instruments all models and a fixed analytical baseline scored 6/6 with sampling metadata. Hiding pixel pitch reduced Sonnet and Opus to 4/6 with live retrieval. Both withheld two real calibration diagnoses. [Methods, limits and reproduction](SCIENTIST.md)
-
-Run `make replay-scientist` to verify all transcripts offline. Run `make remeasure` to repeat Sonnet’s 20 acquisitions on TEM-view without model or literature credentials. Setup is under [Reproduce](#reproduce).
+The original campaign established **five discrepancies from 28 registered designs**. Only 01 and 02 were independently rediscovered in the open comparison. The [earlier guided model comparison](SCIENTIST.md) used a prepared menu based on those findings. Its results are separate from the open experiment.
 
 ## Audit scorecard
 

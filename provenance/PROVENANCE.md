@@ -204,3 +204,94 @@ Each entry links a scientific question to the cited paper, relevant passage, app
 - **Evidence Passage:** > Source size broadening is an important resolution limiting effect in modern STEM experiments.
 - **Decision Changed:** After the probe-specific search, Sonnet selected source FWHM 0.4 versus 2 Å, then 0.05 Å after finding an unchanged probe width. It compared image SD with probe width to distinguish definitions. The abstract motivates testing source broadening. It does not specify the exported array or establish a Gaussian response.
 - **Recorded:** `2026-12-16T11:15:17.137096+00:00`
+
+## 30. Open audit sonnet-live H1 · TEM temporal-coherence information limit vs focal spread (Cc, dE, dVV, dII) at 200 kV
+- **Citation:** Linear versus non-linear structural information limit in high-resolution transmission electron microscopy. [valency:20655146] (https://doi.org/10.1016/j.ultramic.2010.07.001)
+- **Applicable Conditions:** results/validator/sonnet-live.json · H1 · frozen tolerance 0.1 in the registered metric
+- **Evidence Passage:** > limited due to partial temporal coherence
+- **Decision Changed:** Test energy and stability contributions to temporal coherence. The abstract does not fix the numerical envelope.
+- **Recorded:** `2026-12-16T12:57:02.295116+00:00`
+
+## 31. Open audit sonnet-live H2 · HAADF STEM column intensity vs Z in SrTiO3 follows a power law with exponent near 1.7
+- **Citation:** Z dependence of electron scattering by single atoms into annular dark-field detectors. [valency:22051035] (https://doi.org/10.1017/S1431927611012074)
+- **Applicable Conditions:** results/validator/sonnet-live.json · H2 · frozen tolerance 0.4 in the registered metric
+- **Evidence Passage:** > values of the exponent n(Z,q(0)) are tabulated as a function of Z and q(0)
+- **Decision Changed:** Compare column classes in SrTiO3. The single-atom exponent depends on the detector, so the column-sum model is an approximation.
+- **Recorded:** `2026-12-16T12:57:02.295357+00:00`
+
+## 32. Open audit sonnet-live H3 · Focal spread: lens-current instability term wrongly given the relativistic energy factor (TEM-view Δ is 7–23% too large when dII dominates)
+- **Citation:** Temporal coherence envelope function of field emission in electron microscopy. [valency:37302908] (https://doi.org/10.1016/j.ultramic.2023.113751)
+- **Applicable Conditions:** results/validator/sonnet-live.json · H3 · frozen tolerance 0.05 in the registered metric
+- **Evidence Passage:** > field emission (FE) sources that emit electrons with a non-Gaussian energy distribution
+- **Decision Changed:** Re-register an isolated current test as a follow-up. The paper concerns temporal coherence and source distributions. Magnetic lens theory supplies the coefficient.
+- **Recorded:** `2026-12-16T12:57:02.295515+00:00`
+
+## 33. Open audit sonnet-live H4 · TEM shot-noise statistics: relative noise variance should scale as 1/dose (Poisson)
+- **Citation:** Enhanced imaging in low dose electron microscopy using electron counting. [valency:19647366] (https://doi.org/10.1016/j.ultramic.2009.07.004)
+- **Applicable Conditions:** results/validator/sonnet-live.json · H4 · frozen tolerance 0.1 in the registered metric
+- **Evidence Passage:** > operated in a conventional integrating mode with the performance obtained when operated in a single event counting mode
+- **Decision Changed:** Test dose scaling with repeat differences. Counting versus integrating detection matters. The zero variance made a fitted exponent undefined.
+- **Recorded:** `2026-12-16T12:57:02.295676+00:00`
+
+## 34. Open audit opus-live H1 · TEM information limit vs focal spread from Cc, dE, dV/V, dI/I at 200 kV
+- **Citation:** Using a monochromator to improve the resolution in TEM to below 0.5Å. Part I: Creating highly coherent monochromated illumination. [valency:22356791] (https://doi.org/10.1016/j.ultramic.2012.01.008)
+- **Applicable Conditions:** results/validator/opus-live.json · H1 · frozen tolerance 0.15 in the registered metric
+- **Evidence Passage:** > The energy spread in the beam is the main contribution to the chromatic aberration.
+- **Decision Changed:** Compare the information limit against changes to the energy spread. The numerical criterion is a model assumption.
+- **Recorded:** `2026-12-16T12:57:02.295821+00:00`
+
+## 35. Open audit opus-live H2 · Relativistic factor wrongly applied to objective-current instability in focal spread
+- **Citation:** Using a monochromator to improve the resolution in TEM to below 0.5Å. Part I: Creating highly coherent monochromated illumination. [valency:22356791] (https://doi.org/10.1016/j.ultramic.2012.01.008)
+- **Applicable Conditions:** results/validator/opus-live.json · H2 · frozen tolerance 0.05 in the registered metric
+- **Evidence Passage:** > The energy spread in the beam is the main contribution to the chromatic aberration.
+- **Decision Changed:** Isolate lens current after the first residual. The paper supplies chromatic context only. The registered magnetic-lens derivation is independent.
+- **Recorded:** `2026-12-16T12:57:02.295964+00:00`
+
+## 36. Open audit opus-live H3 · HAADF intensity scales as about Z^1.7 (Au vs Si, thin specimens)
+- **Citation:** Z dependence of electron scattering by single atoms into annular dark-field detectors. [valency:22051035] (https://doi.org/10.1017/S1431927611012074)
+- **Applicable Conditions:** results/validator/opus-live.json · H3 · frozen tolerance 0.3 in the registered metric
+- **Evidence Passage:** > values of the exponent n(Z,q(0)) are tabulated as a function of Z and q(0)
+- **Decision Changed:** Try a thin Au versus Si contrast comparison. This was withdrawn because of coverage and normalization. The passage gives no numerical range for the exponent.
+- **Recorded:** `2026-12-16T12:57:02.296106+00:00`
+
+## 37. Open audit opus-live H4 · HAADF column-intensity Z-exponent from SrTiO3 [001] Sr vs Ti-O columns (normalization-free)
+- **Citation:** Z dependence of electron scattering by single atoms into annular dark-field detectors. [valency:22051035] (https://doi.org/10.1017/S1431927611012074)
+- **Applicable Conditions:** results/validator/opus-live.json · H4 · frozen tolerance 0.3 in the registered metric
+- **Evidence Passage:** > values of the exponent n(Z,q(0)) are tabulated as a function of Z and q(0)
+- **Decision Changed:** Switch to within-frame SrTiO3 ratios after the failed comparison. The atomic law motivates the experiment, but does not establish a universal column exponent.
+- **Recorded:** `2026-12-16T12:57:02.296255+00:00`
+
+## 38. Open audit opus-live H5 · Relativistic wavelength and Scherzer defocus reported in state at 80, 200 and 300 kV
+- **Citation:** TEM bright field imaging of thick specimens: nodes in Thon ring patterns. [valency:32559707] (https://doi.org/10.1016/j.ultramic.2020.113023)
+- **Applicable Conditions:** results/validator/opus-live.json · H5 · frozen tolerance 0.002 in the registered metric
+- **Evidence Passage:** > An image is then no longer a true projection of the 3D structure.
+- **Decision Changed:** Use reported optics as a cross-check. The abstract addresses object thickness in images. It does not support a particular Scherzer coefficient or the wavelength equation.
+- **Recorded:** `2026-12-16T12:57:02.296395+00:00`
+
+## 39. Open audit fable-live H1 · Temporal-coherence (focal-spread) envelope in TEM diffractograms scales with Cc*dE/E as theory predicts
+- **Citation:** Linear versus non-linear structural information limit in high-resolution transmission electron microscopy. [valency:20655146] (https://doi.org/10.1016/j.ultramic.2010.07.001)
+- **Applicable Conditions:** results/validator/fable-live.json · H1 · frozen tolerance 0.2 in the registered metric
+- **Evidence Passage:** > limited due to partial temporal coherence
+- **Decision Changed:** Compare image power ratios at two source widths to isolate temporal coherence. The frequency dependence was derived separately.
+- **Recorded:** `2026-12-16T12:57:02.296538+00:00`
+
+## 40. Open audit fable-live H2 · TEM image shot noise follows Poisson dose scaling (relative noise variance proportional to 1/dose)
+- **Citation:** An applied noise model for scintillation-based CCD detectors in transmission electron microscopy. [valency:39885260] (https://doi.org/10.1038/s41598-025-85982-4)
+- **Applicable Conditions:** results/validator/fable-live.json · H2 · frozen tolerance 0.15 in the registered metric
+- **Evidence Passage:** > The Poisson noise, arising from the quantized nature of the beam electrons, gets correlated by this convolution
+- **Decision Changed:** Estimate a dose exponent. Detector convolution can correlate pixels. Zero residual variance prevented the exponent measurement.
+- **Recorded:** `2026-12-16T12:57:02.296691+00:00`
+
+## 41. Open audit fable-live H3 · With realistic=True the exported TEM image carries Poisson shot noise of the amplitude set by the dose
+- **Citation:** An applied noise model for scintillation-based CCD detectors in transmission electron microscopy. [valency:39885260] (https://doi.org/10.1038/s41598-025-85982-4)
+- **Applicable Conditions:** results/validator/fable-live.json · H3 · frozen tolerance 0.5 in the registered metric
+- **Evidence Passage:** > The Poisson noise, arising from the quantized nature of the beam electrons, gets correlated by this convolution
+- **Decision Changed:** Replace the undefined slope with an absolute nonzero-noise test. Poisson beam fluctuations motivate the test. Unit collection is a separate scale assumption.
+- **Recorded:** `2026-12-16T12:57:02.296842+00:00`
+
+## 42. Open audit fable-live H4 · Thon-ring minima in TEM image power spectra sit at the CTF zeros for the set defocus and Cs
+- **Citation:** Defocus-dependent Thon-ring fading. [valency:33524638] (https://doi.org/10.1016/j.ultramic.2021.113213)
+- **Applicable Conditions:** results/validator/fable-live.json · H4 · frozen tolerance 0.1 in the registered metric
+- **Evidence Passage:** > a major cause is the delocalization of high-resolution Fourier components outside the field of view
+- **Decision Changed:** Compare defocus-dependent ring positions within the sampled band. Fading and field of view affect detectability. The spacing prediction is analytical.
+- **Recorded:** `2026-12-16T12:57:02.296993+00:00`

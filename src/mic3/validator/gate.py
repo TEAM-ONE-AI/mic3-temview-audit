@@ -20,6 +20,7 @@ from .sandbox import Meter, execute
 def read_submission(trace, number):
     verify(trace)
     run = json.loads(trace.read_text())
+    require(1<=number<=len(run["turns"]),"Invalid turn")
     t = run["turns"][number-1]
     require(t["request"]["action"]=="submit_finding" and t["result"].get("reproduced"),
             "No reproduced discrepancy")
@@ -28,7 +29,7 @@ def read_submission(trace, number):
 
 
 def replay_metric(code, counterfactual=False):
-    """Repeat the model's exact program. Optionally correct just the focal-spread readback."""
+    """Run unchanged analysis on the physical readback or a one-variable control."""
     meter = Meter()
     changes = []
     rng = np.random.default_rng(20261216)

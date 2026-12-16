@@ -121,4 +121,5 @@ if __name__=="__main__":
     p.add_argument("--execute",action="store_true",help="Recompute using only recorded arrays in locked workers")
     args=p.parse_args()
     for path in sorted(args.directory.glob("*.json")):
-        print(path.name,verify(path,args.execute),flush=True)
+        if path.name != "scorecard.json":
+            print(path.name,verify(path,args.execute),flush=True)
