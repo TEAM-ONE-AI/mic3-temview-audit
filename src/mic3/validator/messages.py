@@ -29,7 +29,7 @@ def price(model, usage):
     return (total + 19) // 20
 
 
-def send(body):
+def send(body, ledger=LEDGER, limit=LIMIT):
     encoded = json.dumps(body).encode()
     ticket = uuid4().hex
     inp, out = api.RATES[body["model"]]
@@ -43,7 +43,7 @@ def send(body):
             "content-type": "application/json",
         },
     )
-    api.charge(ticket, reserve, LEDGER, LIMIT)
+    api.charge(ticket, reserve, ledger, limit)
     try:
         with urllib.request.build_opener(api.NoRedirect).open(
             req, timeout=480
@@ -51,11 +51,11 @@ def send(body):
             data = json.load(response)
     except urllib.error.HTTPError as error:
         if error.code in (400, 401, 403, 404, 429):
-            api.charge(ticket, 0, LEDGER, LIMIT)
+            api.charge(ticket, 0, ledger, limit)
         msg = json.load(error).get("error", {}).get("message", "")
         raise RuntimeError(f"Anthropic HTTP {error.code}: {msg[:240]}") from None
     cost = price(data["model"], data["usage"])
-    api.charge(ticket, cost, LEDGER, LIMIT)
+    api.charge(ticket, cost, ledger, limit)
     return data, cost
 
 
@@ -79,7 +79,7 @@ def tool(name, description, **fields):
     )
 
 
-def conversation(run, initial, handle, persist):
+def conversation(run, initial, handle, persist, ledger=LEDGER, limit=LIMIT, quiet_status=False):
     messages = [dict(role="user", content=initial)]
     for index in range(1, run["rounds"] + 1):
         body = dict(
@@ -90,7 +90,7 @@ def conversation(run, initial, handle, persist):
             messages=messages,
             cache_control=CACHE,
         )
-        data, cost = send(body)
+        data, cost = send(body) if (ledger == LEDGER and limit == LIMIT) else send(body, ledger=ledger, limit=limit)
         blocks = data["content"]
         public = [b for b in blocks if b["type"] in ("text", "tool_use")]
         receipt = dict(
@@ -120,12 +120,28 @@ def conversation(run, initial, handle, persist):
                     is_error="error" in result,
                 )
             )
-        status = f"Round {index}/{run['rounds']} complete. " + run["remaining"]
-        if not answers:
-            status += " Call a tool to proceed. Use shorter arguments if truncated."
-        if index == run["rounds"] - 1:
-            status += " Last round. Call finish."
-        answers.append(dict(type="text", text=status))
+        if quiet_status:
+            # Unhobbled: avoid aggressive per-turn countdowns; give a calm periodic checkpoint.
+            parts = []
+            if not answers:
+                parts.append("Call a tool to proceed, or call finish when your audit is complete.")
+            if run.get("checkpoint_note") and (
+                index in (10, 20, 30, 40, 50, 60, 65, 70) or index >= run["rounds"] - 3
+            ):
+                parts.append(run["checkpoint_note"])
+            elif run.get("low_budget_note"):
+                parts.append(run["low_budget_note"])
+            if index == run["rounds"] - 1:
+                parts.append("Final round approaching: submit any remaining confirmed findings or call finish.")
+            if parts:
+                answers.append(dict(type="text", text=" ".join(parts)))
+        else:
+            status = f"Round {index}/{run['rounds']} complete. " + run["remaining"]
+            if not answers:
+                status += " Call a tool to proceed. Use shorter arguments if truncated."
+            if index == run["rounds"] - 1:
+                status += " Last round. Call finish."
+            answers.append(dict(type="text", text=status))
         messages.append(dict(role="user", content=answers))
         persist()
         if run.get("finished") or data["stop_reason"] == "refusal":

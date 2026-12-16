@@ -15,13 +15,15 @@ import zlib
 import numpy as np
 
 PUBLIC = {"info", "state", "oracle", "profile", "profile_fields", "set", "use_preset", "set_profile",
-          "step", "aberrations", "structure", "acquire", "fresh_specimen"}
+          "step", "aberrations", "structure", "acquire", "fresh_specimen", "abtem_request", "fit_ctf_image"}
 
 
 class Meter:
-    def __init__(self, limit=50, blobs=None):
+    def __init__(self, limit=50, blobs=None, oracle_limit=2, allow_diff_oracle=False):
         self.limit, self.used, self.blobs = limit, 0, blobs
         self.oracles = 0
+        self.oracle_limit = oracle_limit
+        self.allow_diff_oracle = allow_diff_oracle
 
     def call(self, tem, name, args, kwargs):
         if name not in PUBLIC:
@@ -39,10 +41,19 @@ class Meter:
         if name == "oracle":
             from mic3.instrument.abtem_oracle import simulate_request
             state = tem.state()
-            if self.oracles >= 2 or state["mode"] != "tem" or state["fov_nm"]>8 or state["thickness_nm"]>5:
+            modes = ("tem", "diff") if self.allow_diff_oracle else ("tem",)
+            max_fov = 10 if self.allow_diff_oracle else 8
+            max_t = 25 if (self.allow_diff_oracle and state["mode"] == "diff") else 5
+            if (self.oracles >= self.oracle_limit or state["mode"] not in modes
+                    or state["fov_nm"] > max_fov or state["thickness_nm"] > max_t):
                 raise ValueError("Oracle budget or geometry limit")
             self.oracles += 1
-            value = simulate_request(tem.abtem_request(preset="quick", seed=0),cache_dir=None)
+            value = simulate_request(tem.abtem_request(preset="quick", seed=0), cache_dir=None)
+        elif name == "fit_ctf_image":
+            # Reconstruct numpy array if passed via JSON list or raw dict
+            if args and isinstance(args[0], list):
+                args = [np.asarray(args[0], dtype=float), *args[1:]]
+            return {"value": getattr(tem, name)(*args, **kwargs)}
         else:
             value = getattr(tem, name)(*args, **kwargs)
             if name != "acquire":
@@ -78,13 +89,18 @@ def _line(proc, deadline):
     raise ValueError("Worker message too long")
 
 
-def execute(code, call, timeout=100, legacy_json=False, legacy_scope=False):
+def execute(code, call, timeout=100, legacy_json=False, legacy_scope=False,
+            memory_mb=1536, cpu_s=22, max_calls=256):
     calls = []
     cmd = [sys.executable, "-I", "-B", str(Path(__file__).with_name("worker.py").resolve())]
     if legacy_scope:
         cmd.append("--legacy-scope")
     if legacy_json:
         cmd.append("--legacy-json")
+    if memory_mb != 1536:
+        cmd.extend(["--memory-mb", str(memory_mb)])
+    if cpu_s != 22:
+        cmd.extend(["--cpu-s", str(cpu_s)])
     env = dict(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", LC_ALL="C.UTF-8")
     with tempfile.TemporaryDirectory() as work, subprocess.Popen(
             cmd, cwd=work, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -101,7 +117,7 @@ def execute(code, call, timeout=100, legacy_json=False, legacy_scope=False):
                         raise TimeoutError("RPC timeout")
                     data = data[os.write(proc.stdin.fileno(), data):]
             reply(code)
-            for _ in range(256):
+            for _ in range(max_calls):
                 msg = _line(proc, deadline)
                 if isinstance(msg, dict) and isinstance(msg.get("done"), dict):
                     result = {k:v for k,v in msg["done"].items() if k in ("stdout","error","metric")}

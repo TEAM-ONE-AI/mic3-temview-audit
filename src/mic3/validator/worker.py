@@ -15,7 +15,7 @@ import scipy
 from scipy import fft, ndimage, optimize, signal, special, stats
 
 
-def lockdown():
+def lockdown(memory_mb=1536, cpu_s=22):
     sec = ctypes.CDLL("libseccomp.so.2")
     sec.seccomp_init.restype = ctypes.c_void_p
     ctx = ctypes.c_void_p(sec.seccomp_init(0x00050001))  # default EPERM
@@ -28,8 +28,8 @@ def lockdown():
         if nr >= 0 and sec.seccomp_rule_add(ctx, 0x7fff0000, nr, 0):
             raise RuntimeError("seccomp rule failed")
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_CPU, (22, 24))
-    resource.setrlimit(resource.RLIMIT_AS, (1536 << 20, 1536 << 20))
+    resource.setrlimit(resource.RLIMIT_CPU, (cpu_s, cpu_s + 2))
+    resource.setrlimit(resource.RLIMIT_AS, (memory_mb << 20, memory_mb << 20))
     if sec.seccomp_load(ctx):
         raise RuntimeError("seccomp activation failed")
     try:
@@ -59,8 +59,16 @@ class Client:
         return rpc
 
 
+def _int_flag(flag, default):
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return int(sys.argv[i + 1])
+    return default
+
+
 if __name__ == "__main__":
-    lockdown()
+    lockdown(memory_mb=_int_flag("--memory-mb", 1536), cpu_s=_int_flag("--cpu-s", 22))
     send("ready")
     code = json.loads(sys.stdin.readline())
     scope = dict(np=np, scipy=scipy, tem=Client())

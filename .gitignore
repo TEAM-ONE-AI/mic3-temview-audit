@@ -25,5 +25,6 @@ mlruns/
 *.egg-info/
 .mcp.json
 /campaign/scratch/
+/results/unhobbled/arrays/
 /.claude/settings.local.json
 /.codex/

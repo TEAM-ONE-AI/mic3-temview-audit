@@ -30,7 +30,7 @@ def read_submission(trace, number):
 
 def replay_metric(code, counterfactual=False):
     """Run unchanged analysis on the physical readback or a one-variable control."""
-    meter = Meter()
+    meter = Meter(limit=60, oracle_limit=6, allow_diff_oracle=True)
     changes = []
     rng = np.random.default_rng(20261216)
     with Instrument() as inst:
@@ -56,7 +56,7 @@ def replay_metric(code, counterfactual=False):
                                         calculated_A=expected))
                 optics["focal_spread_A"] = expected
             return result
-        r = execute(code,broker)
+        r = execute(code,broker,timeout=150,memory_mb=3072,cpu_s=45)
     require(not r.get("error") and meter.used and "metric" in r, "Fresh run failed")
     return dict(metric=r["metric"],stdout=r["stdout"],acquisitions=meter.used,changes=changes)
 
