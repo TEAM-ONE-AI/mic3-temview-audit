@@ -3,11 +3,19 @@
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_PROVENANCE_PATH = Path("provenance/provenance.jsonl")
+
+_MODEL_LABELS = {
+    "sonnet": "Sonnet 5.5",
+    "opus": "Opus 5.5",
+    "fable": "Fable 5.2",
+}
 
 
 @dataclass(frozen=True)
@@ -46,6 +54,47 @@ def log_provenance(
     return out
 
 
+def _clean_question(raw: str) -> tuple[str, str]:
+    """Normalize historical record prefixes into a uniform (stage_label, clean_title) pair."""
+    q = raw.strip()
+    m = re.match(r"^\[Unhobbled\s+[0-9a-f]+\s+(\w+)\s+(H\d+)\]\s*(.+)$", q)
+    if m:
+        model = _MODEL_LABELS.get(m.group(1), m.group(1))
+        return f"v3 · Unhobbled ({model})", m.group(3).strip()
+
+    m = re.match(r"^\[Native\s+[0-9a-f]+\s+(\w+)\s+(H\d+)\]\s*(.+)$", q)
+    if m:
+        model = _MODEL_LABELS.get(m.group(1), m.group(1))
+        return f"v2 · Native Tools ({model})", m.group(3).strip()
+
+    m = re.match(r"^Open audit\s+(\w+)-live\s+(H\d+)\s*·\s*(.+)$", q)
+    if m:
+        model = _MODEL_LABELS.get(m.group(1), m.group(1))
+        return f"v1 · Baseline ({model})", m.group(3).strip()
+
+    m = re.match(r"^\[Independent\s+([^\]]+)\]\s*(.+)$", q)
+    if m:
+        return f"Independent Verification ({m.group(1)})", m.group(2).strip()
+
+    m = re.match(r"^\[H-[^\]]+\]\s*(.+)$", q)
+    if m:
+        body = m.group(1).strip()
+        first = body.split(". ", 1)[0].rstrip(".")
+        title = first if len(first) <= 125 else first[:122].rstrip() + "..."
+        return "Physics Control Suite", title
+
+    m = re.match(r"^Sonnet 5\.5 live audit,\s*turn\s*\d+\.\s*(.+)$", q)
+    if m:
+        return "v1 · Live Exploration (Sonnet 5.5)", m.group(1).strip()
+
+    return "Audit Record", q[:125]
+
+
+def _clean_text(text: str, limit: int = 380) -> str:
+    t = " ".join(text.split())
+    return t if len(t) <= limit else t[: limit - 3].rstrip() + "..."
+
+
 def export_markdown(
     jsonl_path: Path | str = DEFAULT_PROVENANCE_PATH,
     md_path: Path | str = Path("provenance/PROVENANCE.md"),
@@ -53,31 +102,53 @@ def export_markdown(
     src = Path(jsonl_path)
     dst = Path(md_path)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    lines = [
-        "# Literature-Grounded Decision Log (Valency MCP)",
-        "",
-        "Each entry links a scientific question to the cited paper, relevant passage, "
-        "applicable experimental conditions, and the concrete code or test decision changed.",
-        "",
-    ]
+
     if src.exists():
         entries = [json.loads(line) for line in src.read_text(encoding="utf-8").splitlines() if line.strip()]
     else:
         entries = []
 
+    parsed = [(_clean_question(e["question"]), e) for e in entries]
+    stage_counts = Counter(stage.split(" (")[0] for (stage, _), _ in parsed)
+    valency_ids = set()
+    for e in entries:
+        valency_ids.update(re.findall(r"\[valency:([^\]]+)\]", e.get("citation", "")))
+
+    lines = [
+        "# Literature-Grounded Provenance Log (Valency MCP) — TEAM ONE",
+        "",
+        "Every entry below links an experimental hypothesis to a retrieved peer-reviewed paper from "
+        "**Valency MCP**, its verbatim abstract excerpt, experimental conditions, and the decision informed. "
+        "The underlying append-only machine log lives in [`provenance/provenance.jsonl`](provenance.jsonl).",
+        "",
+        f"- **Total literature-grounded decisions:** {len(entries)}",
+        f"- **Distinct Valency records cited:** {len(valency_ids)}",
+        "- **Breakdown by stage:** "
+        + ", ".join(f"{k}: {v}" for k, v in stage_counts.most_common()),
+        "",
+        "---",
+        "",
+    ]
+
     if not entries:
         lines.append("_No provenance entries recorded yet._")
     else:
-        for idx, item in enumerate(entries, start=1):
+        for idx, ((stage, title), item) in enumerate(parsed, start=1):
+            cite = item["citation"]
+            if item.get("source_url"):
+                cite += f" ([link]({item['source_url']}))"
+            passage = _clean_text(item.get("passage", ""), 420)
+            cond = _clean_text(item.get("conditions", ""), 260)
+            dec = _clean_text(item.get("decision_changed", ""), 380)
+            ts = item.get("recorded_at", "")[:19].replace("T", " ") + " UTC" if item.get("recorded_at") else ""
             lines.extend(
                 [
-                    f"## {idx}. {item['question']}",
-                    f"- **Citation:** {item['citation']}"
-                    + (f" ({item['source_url']})" if item.get("source_url") else ""),
-                    f"- **Applicable Conditions:** {item['conditions']}",
-                    f"- **Evidence Passage:** > {item['passage']}",
-                    f"- **Decision Changed:** {item['decision_changed']}",
-                    f"- **Recorded:** `{item['recorded_at']}`",
+                    f"### {idx}. [{stage}] {title}",
+                    f"- **Citation:** {cite}",
+                    f"- **Evidence Passage:** > {passage}",
+                    f"- **Conditions / Controls:** {cond}",
+                    f"- **Decision Informed:** {dec}",
+                    f"- **Recorded:** `{ts}`",
                     "",
                 ]
             )
