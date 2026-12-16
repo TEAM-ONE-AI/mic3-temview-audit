@@ -1,6 +1,6 @@
 # 4D-STEM records one convergence angle and reports another
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 Both values should be 30 mrad. The readback is 17 mrad while the measured disc gives 29.70 mrad.
 

@@ -20,7 +20,7 @@ from mic3.instrument.client import BASELINE_SETTINGS, FACTORY_CS_UM, FACTORY_DEF
 from mic3.instrument.paths import REPO_ROOT
 
 FINDINGS_DIR = Path("findings")
-DEFAULT_TEAM = "MIC3 temview-audit — autonomous literature-grounded auditor (Claude Opus 5.5 + Valency MCP)"
+DEFAULT_TEAM = "TEAM ONE"
 
 
 def temview_commit() -> str:

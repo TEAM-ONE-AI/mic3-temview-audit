@@ -1,8 +1,7 @@
 # Finding: Current instability is overweighted in the TEM temporal envelope
 
-**Team:** MIC3 temview-audit<br>
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
-**Registration:** `H-lens-current-focal-spread-term-c-4235ed23`, absolute tolerance 75 Å².
+**Team:** TEAM ONE<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`
 
 ## Reproduce
 

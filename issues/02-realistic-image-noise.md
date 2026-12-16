@@ -1,6 +1,6 @@
 # Six realistic acquisition modes export the ideal signal
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 Independent realistic frames should differ. The maximum difference is zero. SAED, CBED, HAADF-STEM, 4D-STEM and Ronchigram exports also equal their ideal buffers.
 

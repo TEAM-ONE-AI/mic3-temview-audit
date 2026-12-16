@@ -1,8 +1,7 @@
 # Finding: The STEM probe export omits the effective source width without labelling the distinction
 
-**Team:** MIC3 temview-audit<br>
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
-**Registration:** `H-stem-probe-fwhm-grows-with-the-e-a6255d74`, 10% relative tolerance.
+**Team:** TEAM ONE<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`
 
 ## Reproduce
 

@@ -1,6 +1,6 @@
 # Four realistic exposures retain the noise of one in holography and Lorentz TEM
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 Independent recordings should differ. All four frames match exactly in both off-axis holography and Lorentz TEM.
 

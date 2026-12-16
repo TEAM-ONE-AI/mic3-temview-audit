@@ -1,6 +1,6 @@
 # Finding 06 · The Ronchigram export omits the active aperture and angular scale
 
-**Team** MIC3 temview-audit
+**Team** TEAM ONE
 **TEM-view commit** `54f8bba11a448ea0872020695580ede2923d27b8`
 **Discovery** [Opus 5.5, tool record 33](../../results/native/opus.json), design H9. The original observation came during a different test. H9 registered a follow-up on gold at 10 and 40 mrad. The independent replay here changes specimen, angles, focus and accelerating voltage.
 

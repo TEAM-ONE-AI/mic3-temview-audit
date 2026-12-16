@@ -27,8 +27,8 @@
       "failed_check": "assert not equal and abs(ratio - .5) < .05, (mode, ratio)",
       "after": "PASS",
       "averaged_rms_ratios": [
-        0.5022547081615285,
-        0.4997824969254318
+        0.5014014733921056,
+        0.5001719901043522
       ],
       "patch_sha256": "0f1ba75e730021f27407724888ecfcbe0c0ac58ef513265f0ebff0f93694abda"
     },
@@ -62,10 +62,34 @@
       "failed_check": "assert abs(np.log(external / internal)) < 0.3, external",
       "after": "PASS",
       "matrix_ratios": [
-        3.259012989803791,
-        3.9878075634454877
+        3.255797297343297,
+        3.9836875718841864
       ],
       "patch_sha256": "934a7b7878fa6619c9ef679cd86e73a85ed2dce91babb3cee5dda384f87ded68"
+    },
+    "09-debye-waller": {
+      "before": "FAIL",
+      "failed_check": "assert rows[-1][\"I200_rel\"] < 1.0, rows[-1]",
+      "after": "PASS",
+      "I200_rel_900K": 0.842369335049618,
+      "patch_sha256": "e6b63ac3dc2843032fd56bf81a47b6bd0a165e16854027beeaa4274514b5aca1"
+    },
+    "10-eels-collection-angle": {
+      "before": "FAIL",
+      "failed_check": "assert abs(rows[-1][\"rel_discrepancy\"]) < 0.08, rows[-1]",
+      "after": "PASS",
+      "rel_discrepancy_100mrad": -0.040392446670514004,
+      "patch_sha256": "17c7cbf464d944073e513027d29025385a00e9a7bc1655ff8f851a13a10d7f43"
+    },
+    "11-stem-chromatic": {
+      "before": "FAIL",
+      "failed_check": "assert abs(rows[-1][\"observed_ratio\"] - rows[-1][\"theory_ratio\"]) < 0.15, rows[-1]",
+      "after": "PASS",
+      "observed_vs_theory_high": [
+        0.04854686466288189,
+        0.047032155786296354
+      ],
+      "patch_sha256": "f8cfc3912c42c56ddcb64a7dcf38a4c3023911aa810a66ce1e55cc45dfe122dd"
     }
   },
   "isolated": {
@@ -84,8 +108,8 @@
     "04-frozen-exposures": {
       "after": "PASS",
       "averaged_rms_ratios": [
-        0.499298246987769,
-        0.5002796720518099
+        0.4997500944750064,
+        0.5002641026548096
       ]
     },
     "05-4d-convergence": {
@@ -109,6 +133,21 @@
       "matrix_ratios": [
         3.259012989803791,
         3.9878075634454877
+      ]
+    },
+    "09-debye-waller": {
+      "after": "PASS",
+      "I200_rel_900K": 0.842369335049618
+    },
+    "10-eels-collection-angle": {
+      "after": "PASS",
+      "rel_discrepancy_100mrad": -0.04039234316104012
+    },
+    "11-stem-chromatic": {
+      "after": "PASS",
+      "observed_vs_theory_high": [
+        0.04834332462095996,
+        0.04689277097761433
       ]
     }
   },

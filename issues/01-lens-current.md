@@ -1,6 +1,6 @@
 # Current instability is overweighted in the TEM temporal envelope
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 Both settings should give 122.69 Å RMS. The second returns 141.80 Å.
 

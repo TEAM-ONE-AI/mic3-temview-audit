@@ -1,6 +1,6 @@
 # The Ronchigram export omits the active aperture and angular scale
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 The alignment aperture is independent of the STEM convergence command. Please export its semi-angle and angular pixel scale so measurements from this view can be interpreted.
 

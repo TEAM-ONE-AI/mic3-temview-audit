@@ -1,8 +1,7 @@
 # Finding: 4D-STEM records one convergence angle and reports another
 
-**Team:** MIC3 temview-audit<br>
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
-**Registrations:** `H-bright-field-disc-measures-the-c-3c1ad1b1` and follow-up `H-4d-stem-convergence-readback-tra-a2eeca13`.
+**Team:** TEAM ONE<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`
 
 ## Reproduce
 

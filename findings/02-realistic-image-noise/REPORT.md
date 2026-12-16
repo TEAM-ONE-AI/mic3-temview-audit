@@ -1,8 +1,7 @@
 # Finding: Six realistic acquisition modes export the ideal signal
 
-**Team:** MIC3 temview-audit<br>
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
-**Registrations:** `H-shot-noise-is-independent-betwee-cdaf29e6`, `H-realistic-tem-stem-images-carry--49dc49e4`.
+**Team:** TEAM ONE<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`
 
 ## Reproduce
 
@@ -37,7 +36,7 @@ All 50,176 pixels are identical between exposures and to the corresponding ideal
 
 ### A ten-mode check separates missing noise from repeated noise
 
-At 200 kV and 100 e⁻/Å² we compare realistic arrays to both an ideal acquisition and a second realistic acquisition after a time step. Registrations `H-independent-realistic-exposures--*` extend the variance–mean screen `H-detector-noise-variance-is-propo-00b9e378`. Slopes below are from that single-frame screen. An absent residual has no defined slope.
+At 200 kV and 100 e⁻/Å² we compare realistic arrays to both an ideal acquisition and a second realistic acquisition after a time step, extending the single-frame variance–mean screen across all ten acquisition modes. Slopes below are from that single-frame screen. An absent residual has no defined slope.
 
 | Mode and specimen | Export | Real vs ideal | Real vs repeat | Slope |
 |---|---|---|---|---:|

@@ -1,6 +1,6 @@
 # Silicon diffraction misses the 002 intensity from multiple scattering
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 At 200 kV through 20 nm of Si [110], the 002/111 ratio is 0.000143. Independent Bloch waves and abTEM predict 0.209 and 0.231. A limited axial silicon propagation patch recovers 0.213.
 

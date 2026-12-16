@@ -1,6 +1,6 @@
 # Finding 08 · HAADF and ADF exports lose the intensity scale between frames
 
-**Team** MIC3 temview-audit
+**Team** TEAM ONE
 
 **TEM-view commit** `54f8bba11a448ea0872020695580ede2923d27b8`
 

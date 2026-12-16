@@ -1,6 +1,6 @@
 # The STEM probe export omits the effective source width without labelling the distinction
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 The coherent probe should be identified explicitly. Its FWHM stays at 0.522 Å while silicon image SD falls by 40%.
 

@@ -1,6 +1,6 @@
 # HAADF and ADF exports lose the intensity scale between frames
 
-TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · MIC3 temview-audit
+TEM-view `54f8bba11a448ea0872020695580ede2923d27b8` · Hackathon challenge 4 · TEAM ONE
 
 The matrix level changes by 0.3% when a silicon specimen becomes four times thicker. Normalizing the scattering maps independently for each frame removes the common intensity scale.
 

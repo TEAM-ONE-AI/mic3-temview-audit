@@ -56,6 +56,12 @@ def replay(patched, patches=PATCHES):
                         for i in (0, 4)
                     ]
                 }
+            elif idx == "09":
+                evidence = {"I200_rel_900K": rows[-1]["I200_rel"]}
+            elif idx == "10":
+                evidence = {"rel_discrepancy_100mrad": rows[-1]["rel_discrepancy"]}
+            elif idx == "11":
+                evidence = {"observed_vs_theory_high": [rows[-1]["observed_ratio"], rows[-1]["theory_ratio"]]}
             else:
                 evidence = {
                     "max_state_error_mrad": max(
@@ -82,6 +88,9 @@ def replay(patched, patches=PATCHES):
                 "06": "ronchigram_aperture_mrad",
                 "07": "0.1 < relative",
                 "08": "np.log(external",
+                "09": "I200_rel",
+                "10": "rel_discrepancy",
+                "11": "observed_ratio",
             }
             assert expected[patch.name[:2]] in check, run.stderr
             results[patch.stem] = {"before": "FAIL", "failed_check": check}

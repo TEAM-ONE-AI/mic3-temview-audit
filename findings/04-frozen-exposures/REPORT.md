@@ -1,8 +1,7 @@
 # Finding: Four realistic exposures retain the noise of one in holography and Lorentz TEM
 
-**Team:** MIC3 temview-audit<br>
-**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`<br>
-**Registrations:** `H-independent-realistic-exposures--12c82961` and `H-independent-realistic-exposures--f1d76c27`.
+**Team:** TEAM ONE<br>
+**TEM-view commit:** `54f8bba11a448ea0872020695580ede2923d27b8`
 
 ## Reproduce
 
