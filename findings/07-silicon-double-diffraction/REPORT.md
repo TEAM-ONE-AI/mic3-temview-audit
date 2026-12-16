@@ -47,3 +47,11 @@ The nine kit patterns cover camera lengths of 750, 1,000 and 1,300 mm. Each is i
 ## How much it matters
 
 At 20 nm both independent calculations put 002 at roughly one fifth the strength of 111. TEM-view gives about one seven-thousandth at the central setting. A student could infer that a single-scattering extinction survives in a thick, on-axis crystal. Thickness inference or diffraction training data based on these relative intensities would be misleading. The claim is specific to this geometry and idealized elastic references.
+
+## Suggested fix
+
+At `js/sim.js:428–460`, `computeDiff()` uses a single projected transmission, then weights Fourier intensities by a scalar excitation envelope. That attenuation cannot transfer amplitude through intermediate beams. The [separate research patch](../../patches/07-silicon-double-diffraction.patch) adds periodic zero-order Laue-zone propagation for ideal on-axis silicon crystals in the ⟨100⟩ and ⟨110⟩ families. It uses the crystal basis and silicon scattering factors, alternating phase and propagation steps before applying the existing selected-area aperture and camera sampling. The other geometries retain the old approximation.
+
+Run `python repro.py --check-fix` to compare all 27 integrations against the saved independent reference. The central 002/111 ratios become **0.213, 2.31 and 4.33** at 20, 50 and 100 nm. The correction uses the same scattering-factor assumptions as Fable's Bloch model, so comparison with abTEM is the independent check. It ignores absorption and higher-order Laue zones, approximates the slab as laterally periodic and has only been checked quantitatively for the tested silicon zones. It is a scoped demonstration, not a general dynamical diffraction solver. This patch was written separately from the Claude repair trials.
+
+[Additional verification](../../results/native/independent_patches.json) replays the locked model programs unchanged. At 200 kV Fable’s mean log discrepancy fell from −3.73 to +0.012 decades. A second calculation at 300 kV, 15–40 nm, normalizing 002 by the summed 111 and 220 intensities, went from −2.38 to −0.047 decades. The near-zero [001] control and all 107 prior checks passed with this patch alone.

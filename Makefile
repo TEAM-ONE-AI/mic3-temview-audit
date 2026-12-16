@@ -59,3 +59,13 @@ open-checks:
 .PHONY: open-patches
 open-patches:
 	OPENBLAS_NUM_THREADS=1 $(PY) campaign/replay_open_patches.py
+
+.PHONY: native-replay native-patches native-score
+native-replay:
+	$(PY) -m mic3.validator.audit_log --execute
+
+native-patches:
+	OPENBLAS_NUM_THREADS=1 $(PY) -m mic3.validator.repair --retest results/native
+
+native-score:
+	$(PY) campaign/native_score.py

@@ -49,8 +49,19 @@ for kv in (80, 200, 300):
                 assert 5 < radius < min(frame.shape) / 2 - 2
                 radii[df, alpha] = radius
                 assert frame.std() > 0
-                if not fixed:
-                    assert not shot.meta["calibration"]
+                cal = shot.meta["calibration"]
+                if fixed:
+                    assert "ronchigram_aperture_mrad" in cal, cal
+                    assert "independent" in cal["aperture_control"]
+                    assert (
+                        abs(
+                            cal["ronchigram_aperture_mrad"]
+                            - radius * cal["detector_mrad_per_px"]
+                        )
+                        < 0.1
+                    )
+                else:
+                    assert not cal
         # Also compare through-focus differences. Reframing a fixed-size display would
         # rescale the defocus phase increment at equal fractional disc radii.
         delta = {al: frames[-120, al] - frames[-130, al] for al in (12, 24, 36)}
@@ -60,14 +71,8 @@ for kv in (80, 200, 300):
         ratio = radii[-130, 12] / radii[-130, 36]
         for df in (-130, -120):
             for al in (12, 24):
-                if fixed:
-                    assert abs(radii[df, al] / radii[df, 36] - al / 36) < 0.05
-                else:
-                    assert np.array_equal(frames[df, al], frames[df, 36])
-        if fixed:
-            assert span > 0
-        else:
-            assert span == 0
+                assert np.array_equal(frames[df, al], frames[df, 36])
+        assert span == 0
         rows.append(
             dict(
                 kV=kv,

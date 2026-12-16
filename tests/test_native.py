@@ -110,3 +110,63 @@ def test_referee_requires_two_opposing_physical_tests():
     for case in ("sonnet-34", "opus-21"):
         r = check_review(ROOT / f"reviews/{case}.json")
         assert not eligible(r, r["decision"])
+
+
+def test_receipts_match_archived_comparison():
+    from mic3.validator.audit_log import audit
+
+    a = json.loads((ROOT / "scorecard.json").read_text())
+    totals = audit(ROOT)
+    assert a["totals"] == totals
+    assert (totals["acquisitions"], totals["submissions"], totals["passed"]) == (
+        295,
+        10,
+        4,
+    )
+    assert totals["micro_usd"] == 14_185_942
+    assert totals["interrupted"] == 6
+    assert all(len(r["domains"]) == 6 for r in a["models"])
+
+
+def test_refusal_is_terminal(monkeypatch):
+    run = dict(
+        model="claude-opus-5-5",
+        settings=messages.SETTINGS,
+        tools=[],
+        instructions=RULES,
+        rounds=16,
+        remaining="3 attempts",
+        receipts=[],
+    )
+
+    def refusal(body):
+        return dict(
+            model=body["model"], id="test", usage={}, stop_reason="refusal", content=[]
+        ), 0
+
+    monkeypatch.setattr(messages, "send", refusal)
+    messages.conversation(run, "initial", None, lambda: None)
+    assert len(run["receipts"]) == 1
+
+
+def test_separate_submission_patches_rescue_both_instrument_and_referee():
+    import hashlib
+
+    rows = json.loads((ROOT / "independent_patches.json").read_text())
+    assert {row["case"] for row in rows} == {"fable-43", "fable-31"}
+    for row in rows:
+        path = Path("patches") / row["patch"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+        result = row["result"]
+        lock = json.loads((ROOT / "locks" / row["case"] / "lock.json").read_text())
+        assert abs(result["metric"]) <= lock["tolerance"]
+        assert (
+            result["passed"]
+            and sum(r["passed"] for r in result["controls"].values()) == 107
+        )
+        for kind in ("control", "witness"):
+            check = result["independent"]["checks"][kind]
+            assert (
+                check["passed"]
+                and abs(check["metric"]) <= lock["tests"][kind]["tolerance"]
+            )

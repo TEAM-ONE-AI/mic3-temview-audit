@@ -27,8 +27,8 @@
       "failed_check": "assert not equal and abs(ratio - .5) < .05, (mode, ratio)",
       "after": "PASS",
       "averaged_rms_ratios": [
-        0.49925464115867524,
-        0.4982823823120826
+        0.5022547081615285,
+        0.4997824969254318
       ],
       "patch_sha256": "0f1ba75e730021f27407724888ecfcbe0c0ac58ef513265f0ebff0f93694abda"
     },
@@ -38,6 +38,34 @@
       "after": "PASS",
       "max_state_error_mrad": 0,
       "patch_sha256": "4763031ac16cd4b44e7377ae26ccb6b4f6e6afb49055a3c74c36e2070d6355eb"
+    },
+    "06-ronchigram-aperture": {
+      "before": "FAIL",
+      "failed_check": "assert \"ronchigram_aperture_mrad\" in cal, cal",
+      "after": "PASS",
+      "calibrated_focus_pairs": 6,
+      "patch_sha256": "a1610e53c243ed72807675a05464b5692eea577d15ba626fe2b55950ef8d5fe3"
+    },
+    "07-silicon-double-diffraction": {
+      "before": "FAIL",
+      "failed_check": "assert 0.1 < relative < 10, m",
+      "after": "PASS",
+      "ratios_1000mm": [
+        0.21269639791835634,
+        2.313381172548616,
+        4.326669282810862
+      ],
+      "patch_sha256": "46616389b0c95c31a940357435df799566429768fdb57e31e0fde95c74bdebc3"
+    },
+    "08-haadf-normalization": {
+      "before": "FAIL",
+      "failed_check": "assert abs(np.log(external / internal)) < 0.3, external",
+      "after": "PASS",
+      "matrix_ratios": [
+        3.259012989803791,
+        3.9878075634454877
+      ],
+      "patch_sha256": "934a7b7878fa6619c9ef679cd86e73a85ed2dce91babb3cee5dda384f87ded68"
     }
   },
   "isolated": {
@@ -56,13 +84,32 @@
     "04-frozen-exposures": {
       "after": "PASS",
       "averaged_rms_ratios": [
-        0.5014191103281244,
-        0.5003867031958112
+        0.499298246987769,
+        0.5002796720518099
       ]
     },
     "05-4d-convergence": {
       "after": "PASS",
       "max_state_error_mrad": 0
+    },
+    "06-ronchigram-aperture": {
+      "after": "PASS",
+      "calibrated_focus_pairs": 6
+    },
+    "07-silicon-double-diffraction": {
+      "after": "PASS",
+      "ratios_1000mm": [
+        0.21269639791835634,
+        2.313381172548616,
+        4.326669282810862
+      ]
+    },
+    "08-haadf-normalization": {
+      "after": "PASS",
+      "matrix_ratios": [
+        3.259012989803791,
+        3.9878075634454877
+      ]
     }
   },
   "preserved": {

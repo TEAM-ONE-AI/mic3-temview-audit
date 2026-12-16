@@ -33,7 +33,7 @@ def check_review(path, execute=False):
     calls = {
         (n, b["id"]): dict(b["input"], action=b["name"])
         for n, r in enumerate(a["receipts"], 1)
-        if r["stop"] != "max_tokens"
+        if r["stop"] not in ("max_tokens", "refusal")
         for b in r["content"]
         if b["type"] == "tool_use"
     }

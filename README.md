@@ -1,8 +1,28 @@
 # PhysAudit · Can an AI scientist tell when its microscope is wrong?
 
+**Fable 5.2 wrote a diffraction solver and found a missing silicon reflection.** At 20 nm its calculation predicted a 002/111 intensity ratio of 0.209. TEM-view exported 0.000143. An independent CPU abTEM calculation gave 0.231. A separate experimental patch recovered 0.213. This is the strongest of three new results from the open investigation.
+
+[**Run the AI scientist**](NATIVE_AUDIT.md) · [Silicon diffraction](findings/07-silicon-double-diffraction/REPORT.md) · [Investigator reports](results/native/REPORT.md) · [Executed notebook](notebooks/reproduce.ipynb) · [Literature decisions](provenance/PROVENANCE.md)
+
+![Silicon 002 reflection measured on three camera lengths against independent multislice](findings/07-silicon-double-diffraction/figure.png)
+
+## Three investigators, one microscope
+
+Sonnet 5.5, Opus 5.5 and Fable 5.2 received the official Challenge 4 brief, public instrument metadata and generic tools. They used native Claude Messages, high effort, prompt caching and live Valency MCP. Each could take 100 acquisitions over 40 rounds. Claude chose the experiments, wrote numerical analysis code and responded to measurements. Discovery had no source access or list of known defects.
+
+![Investigators and matched repair trials](results/native/comparison.png)
+
+An independent reviewer tested each reproducible report against alternative explanations. It rejected a thickness bias explained by EELS detector saturation and an apparent forbidden reflection consistent with the finite gold slab. Accepted reports needed a second failing measurement and a passing control. The reviewer supported seven of ten reports, covering five distinct issues. Source inspection narrowed the Ronchigram claim to a missing angular calibration. The earlier hint-assisted detector trial is excluded.
+
+**Repair comparison incomplete.** Sonnet delivered three verified patches and Fable one. Opus returned refusals without tool calls. An Anthropic HTTP 403 interrupted the repair batches. Six sessions have partial records. No model ranking follows from those gaps. The new campaign cost **$14.19**, including review and incomplete attempts.
+
+Use `make native-replay` to repeat the recorded analyses without credentials on Linux. [Methods, usage and limits](NATIVE_AUDIT.md) include a fresh paid run and independent patch verification. One run per model cannot establish a ranking.
+
+## Earlier comparison with and without Valency
+
 Claude independently rediscovered two TEM-view defects using **206 acquisitions across six open-ended investigations**. It wrote its own Python, tested physical predictions and submitted reproductions. Only after the evidence was locked did a separate Claude session see simulator source. The two generated patches each passed the relevant physical test and all 107 regression controls.
 
-[**Run the open audit**](OPEN_AUDIT.md) · [Executed notebook](notebooks/reproduce.ipynb) · [Model reports](results/validator/REPORT.md) · [Valency evidence](provenance/PROVENANCE.md) · [Original five fixes](results/patch_validation.json)
+[**Run the open audit**](OPEN_AUDIT.md) · [Executed notebook](notebooks/reproduce.ipynb) · [Model reports](results/validator/REPORT.md) · [Valency evidence](provenance/PROVENANCE.md) · [Submission fixes](results/patch_validation.json)
 
 ![Comparison of independent investigators with and without Valency search](results/validator/comparison.png)
 
@@ -18,7 +38,7 @@ The matrix cost **$10.69** in Claude tokens. Including the pilot and three corre
 
 ## Original physics investigation
 
-The original campaign established **five discrepancies from 28 registered designs**. Only 01 and 02 were independently rediscovered in the open comparison. The [earlier guided model comparison](SCIENTIST.md) used a prepared menu based on those findings. Its results are separate from the open experiment.
+The original campaign established **five discrepancies from 28 registered designs**. The first open comparison rediscovered 01 and 02. The high-effort campaign added 06–08. The [earlier guided model comparison](SCIENTIST.md) used a prepared menu based on those findings. Its results are separate from the open experiment.
 
 ## Audit scorecard
 
@@ -32,6 +52,9 @@ Severity reflects the consequence for a user performing the measurement in the r
 | [02 · Missing noise in six modes](findings/02-realistic-image-noise/REPORT.md) | TEM, HAADF-STEM, SAED, CBED, 4D-STEM and Ronchigram exports equal ideal arrays, including 6,553,600 raw cube values. | **High · counting statistics.** Finite dose gives zero frame noise. |
 | [04 · Frozen exposures](findings/04-frozen-exposures/REPORT.md) | Off-axis holography and Lorentz TEM have plausible single-frame noise. All four repeated frames are identical. | **High · averaging.** Four-frame RMS stays at 100% instead of 50%. |
 | [05 · 4D-STEM convergence](findings/05-4d-convergence/REPORT.md) | A 30 mrad command gives a 29.70 mrad disc while state reports the previous STEM value of 17 mrad. | **High · calibration.** An inverse-angle probe estimate would be 76% too large. |
+| [07 · Silicon double diffraction](findings/07-silicon-double-diffraction/REPORT.md) | The 002/111 ratio at 20 nm is over 1,000× below both dynamical references. | **High · diffraction.** A student could infer a false extinction in a thick crystal. |
+| [08 · ADF normalization](findings/08-haadf-normalization/REPORT.md) | A fourfold thickness change alters the matrix level by only 0.3%. | **High · quantification.** Arbitrary units lose their common scale between frames. |
+| [06 · Ronchigram aperture](findings/06-ronchigram-aperture/REPORT.md) | A separate 45 mrad alignment aperture is absent from the exported calibration. | **Moderate · calibration.** The reported STEM semi-angle does not control this view. |
 | [03 · Coherent probe label](findings/03-stem-probe-readout/REPORT.md) | The probe stays at 0.522 Å while silicon scan contrast falls 40%. | **Moderate · interpretation.** The coherent array understates the modelled effective width by 2.60 Å at 3 Å source FWHM. |
 
 ![Matched acquisitions and the abTEM propagation control](findings/01-lens-current/figure.png)
@@ -80,9 +103,9 @@ The original Claude-led investigation used Valency MCP to select physical priors
 
 ## Tested patches
 
-Run `make verify-patches` to export the pinned Git object into a temporary directory, let the official kit initialize it, run each script with `--check-fix`, test each [patch](patches) separately against its own assertion, then apply all five together and repeat. Each physical assertion fails before and passes after. The [validation log](results/patch_validation.json) includes patch hashes and every retained control index. The test covers 107 passing points across ten sweeps, including the two single-frame noise controls that fail independence. It does not certify the entire simulator.
+Run `make verify-patches` to export the pinned Git object into a temporary directory, let the official kit initialize it, run each script with `--check-fix`, test each [patch](patches) separately against its own assertion, then apply all eight together and repeat. Each physical assertion fails before and passes after. The [validation log](results/patch_validation.json) includes patch hashes and every retained control index. The test covers 107 passing points across ten sweeps, including the two single-frame noise controls that fail independence. It does not certify the entire simulator.
 
-Patch 02 is an ideal unit-gain counting example. Its full-field and unity-collection assumptions need detector-specific calibration before quantitative use. Patch 03 labels the coherent array and leaves the scan physics intact. The vendor checkout remains untouched by the harness. Issue drafts are ready for review and have not been filed.
+Patch 02 is an ideal unit-gain counting example. Its full-field and unity-collection assumptions need detector-specific calibration before quantitative use. Patch 03 labels the coherent array and leaves the scan physics intact. The vendor checkout remains untouched by the harness. [Issue drafts](issues/README.md) are ready for review and have not been filed.
 
 ## Paired synthetic benchmark
 
@@ -104,7 +127,7 @@ uv sync --extra dev
 make verify
 ```
 
-- `make findings` runs each standalone script. For one report run `.venv/bin/python findings/01-lens-current/repro.py`. Add `--write` to update its figure and JSON. Standalone dependencies are NumPy, SciPy, the kit and Node.js, plus Matplotlib for writing figures. External checkouts can use TEMVIEW_ROOT and TEMVIEW_KIT (the directory containing temview_kit).
+- `make findings` runs each standalone script. For one report run `.venv/bin/python findings/01-lens-current/repro.py`. Add `--write` to update its figure and JSON. Standalone dependencies are NumPy, SciPy, the kit and Node.js, plus Matplotlib for writing figures. Finding 07 also needs ASE and abTEM for its CPU multislice reference. External checkouts can use TEMVIEW_ROOT and TEMVIEW_KIT (the directory containing temview_kit).
 - `make multislice` reruns the CPU graphene propagation control, using a local request cache in runs/abtem_cache. [Results](results/audit/multislice.json) cover field and preset variation at fixed 0.1 Å pitch.
 - `make test` runs the tests. `make eval` runs the synthetic benchmark and attempts local MLflow logging. For an offline run use `.venv/bin/python -m mic3.evals.run --no-mlflow --output runs/eval.json`.
 - [Replay notebook](notebooks/reproduce.ipynb) runs the scripts, checks saved results, displays figures and runs the ablation without credentials. Use the project environment as the kernel or run `make notebook` to regenerate the saved outputs with nbclient.

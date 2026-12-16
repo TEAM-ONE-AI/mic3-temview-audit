@@ -125,9 +125,8 @@ def main():
         ref = row["reference"] = refs[row["nm"]]
         for m in row["integrals"]:
             if "--check-fix" in sys.argv:
-                assert (
-                    m["ratio"] > ref["fine"] / 10 and m["ratio"] < 10 * ref["fine"]
-                ), m
+                relative = m["ratio"] / ref["fine"]
+                assert 0.1 < relative < 10, m
             else:
                 assert abs(m["ratio"]) < ref["fine"] / 100, m
     print(json.dumps(rows, indent=2))

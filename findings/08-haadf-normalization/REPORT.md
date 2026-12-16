@@ -40,3 +40,9 @@ Each image is 224 × 224 pixels with 0.357 Å pitch. After smoothing at 4, 6 or 
 ## How much it matters
 
 The export is labelled in arbitrary units. The problem is the missing conversion between frames, not a claim that arbitrary units must be absolute electron counts. A student comparing mean brightness across a thickness series would miss a fourfold difference visible through an internal reference. Within-frame contrast is still useful.
+
+## Suggested fix
+
+`js/sim.js:399–403` divides each scattering-power map by its own frame maximum before mixing and convolution. `js/export.js:18–20` exports the resulting image without these divisors. The original, unscaled mixture cannot generally be recovered from one mixed array. [Sonnet's candidate](../../results/native/locks/fable-31/sonnet.patch) replaces the maxima with two fixed gains and passed the independent reviewer and regression suite.
+
+The [separate submission patch](../../patches/08-haadf-normalization.patch) fixes the reference gains to the model's single-Si weights $14^{1.2}$ and $14^{1.7}$. This makes the reference explicit. In the 6 px test the matrix ratios become 3.26 (HAADF) and 3.99 (ADF), consistent within the declared log tolerance of 0.3. The model still includes sublinear column weighting and thermal effects. These are comparable relative units for fixed settings, not calibrated counts. Test with `python repro.py --check-fix`.

@@ -108,7 +108,7 @@ def conversation(run, initial, handle, persist):
         for b in public:
             if b["type"] != "tool_use":
                 continue
-            if data["stop_reason"] == "max_tokens" or run.get("finished"):
+            if data["stop_reason"] in ("max_tokens", "refusal") or run.get("finished"):
                 result = {"error": "Incomplete response or session closed"}
             else:
                 result = handle(dict(b["input"], action=b["name"]), index, b["id"])
@@ -128,5 +128,5 @@ def conversation(run, initial, handle, persist):
         answers.append(dict(type="text", text=status))
         messages.append(dict(role="user", content=answers))
         persist()
-        if run.get("finished"):
+        if run.get("finished") or data["stop_reason"] == "refusal":
             break

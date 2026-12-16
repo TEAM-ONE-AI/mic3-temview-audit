@@ -1,4 +1,4 @@
-# Finding 06 · The Ronchigram reports an aperture change without applying it
+# Finding 06 · The Ronchigram export omits the active aperture and angular scale
 
 **Team** MIC3 temview-audit
 **TEM-view commit** `54f8bba11a448ea0872020695580ede2923d27b8`
@@ -26,7 +26,7 @@ print(np.array_equal(*images))  # True
 
 ## What should happen
 
-The probe semi-angle sets the angular support of a circular aperture. On a fixed angular grid its radius is proportional to the semi-angle. A 12 mrad aperture should span one third the radius of a 36 mrad aperture. At 80, 200 and 300 kV, with and without correction, the radius instead stays at 118.53 pixels and the calibration dictionary is empty. The reported state tracks all three commands, 12, 24 and 36 mrad.
+The active aperture semi-angle sets the angular support of a circular aperture. The black-box hypothesis treated the reported probe setting as the active aperture. Source inspection later showed that the alignment view uses a separate setting. On a fixed angular grid its radius is proportional to the semi-angle. A 12 mrad aperture should span one third the radius of a 36 mrad aperture. At 80, 200 and 300 kV, with and without correction, the radius instead stays at 118.53 pixels and the calibration dictionary is empty. The reported state tracks all three commands, 12, 24 and 36 mrad.
 
 **Could the software just be zooming?** Equal radii alone would allow that explanation. At a fixed fraction of the displayed aperture, a focus step changes the phase by magnitude
 $|\Delta\chi|=\pi |\Delta f|\theta^2/\lambda$.
@@ -39,3 +39,9 @@ The [Valency record on crystalline Ronchigrams](https://doi.org/10.1016/j.ultram
 ## How much it matters
 
 A user comparing probe-forming apertures sees exactly the same data after tripling the recorded semi-angle. Interpreting the edge as the reported angle gives two angular scales differing by a factor of three for the same feature. A fixed wide-angle alignment view can be useful, but it needs its own angular calibration and an explicit indication that the selected aperture is outside the measurement. The evidence establishes an unlabelled mismatch. It does not establish a unique true angular scale from texture alone.
+
+## Suggested fix
+
+**The separate aperture is intentional.** Source inspection after the evidence lock changed the diagnosis. In `js/techniques.js:53,71–81`, the aperture is `S.ronchAp` and the displayed half-range is 1.08 times that angle. The default 45 mrad alignment aperture gives a scale of 0.37969 mrad per pixel. The 118.53 px radius is correct. The STEM setting `alpha` is a different control. Neither the fixed-camera assumption in the original submission nor a demand for a different optical calculation survives this check.
+
+The [metadata correction](../../patches/06-ronchigram-aperture.patch) changes `js/export.js:64–66` to export the aperture and angular sampling from the actual displayed array and identify the active control. It leaves the patterns unchanged. Run `python repro.py --check-fix` on a corrected copy to check the metadata against the measured radius to within 0.1 mrad. This test is intentionally distinct from the original model's failed radius prediction. No model earns a patch pass for this case.

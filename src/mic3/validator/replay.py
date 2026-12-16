@@ -94,7 +94,7 @@ def receipts(run):
             "Charge mismatch",
         )
         spent += receipt["micro_usd"]
-        if receipt["stop"] == "max_tokens":
+        if receipt["stop"] in ("max_tokens", "refusal"):
             continue
         for b in receipt["content"]:
             if b["type"] != "tool_use" or closed:
@@ -247,5 +247,5 @@ if __name__ == "__main__":
     )
     args = p.parse_args()
     for path in sorted(args.directory.glob("*.json")):
-        if path.name not in ("scorecard.json", "adjudication.json"):
+        if path.name not in ("scorecard.json", "adjudication.json", "independent_patches.json"):
             print(path.name, verify(path, args.execute), flush=True)
