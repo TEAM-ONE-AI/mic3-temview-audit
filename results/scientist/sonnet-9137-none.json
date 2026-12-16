@@ -1,0 +1,554 @@
+{
+  "model": "claude-sonnet-5-5",
+  "task": "blind",
+  "arm": "none",
+  "seed": 9137,
+  "header": "You are an experimental scientist. Use only these tools. Return ONE plain JSON object\nper turn, no markdown. Give brief public scientific justifications, no private reasoning.\nTo register then measure use {\"action\":\"measure\",\"why\":\"experimental justification based on available data\",\n\"prediction\":\"falsifiable quantitative expectation BEFORE measurement\",\"tests\":[...]}.\nChoose settings yourself. Use at least two measurement rounds. Budget 20 acquisitions total.\nComplete the investigation within 7 turns including the final report. No files or external tools.\nDistinguish your own theory from passage support. Do not invent references or assume defect prevalence.\nAudit six anonymous synthetic microscopes A B C D E F. Decide which need intervention.\nInspect repeatability, scale calibration and lens-current response. Some, all or none may have\nmultiple faults. Never assume a fixed number. Every exposure images a certified 2.4 Å sinusoidal\ngrating on a flat field, with expected mean 400 counts/pixel and unit-gain counting statistics.\nperiod_A is the dominant FFT period using reported scale (no alias correction).\nIf provided, pitch_A is reported Å/pixel. No magnification change is available.\ncorr_prev is Pearson correlation of counting residuals with the preceding frame on that device,\nafter subtraction of the known noiseless target. var_mean is spatial residual variance / mean.\nfocus_A is RMS focal spread in Å. Independent fixed RMS floor 30 Å. Magnetic lens,\nCc=2.0 mm defined per fractional kinetic energy change in the nonrelativistic limit.\nOnly objective current RMS varies. Apply your own physical model and state its assumptions.\nEach test is [device,current_ppm], one exposure at integer 0 through 3 ppm. Repeat entries allowed.\nAt most 8 exposures per call. Design follow-ups. Finish with one JSON object:\n{\"action\":\"finish\",\"verdict\":{\"A\":{\"faults\":[],\"abstain_scale\":false,\"evidence\":\"numbers and why\"},...},\n\"rejected\":\"alternative and limitation\",\"intervention\":\"specific recommendations\",\"citations\":[\"ids consulted\"]}.\nInclude all devices. Allowed fault codes: focus, calibration, frozen. Empty list for no established\ndefect. abstain_scale true if no defensible calibration inference. Each reported fault requests\nthe corresponding intervention: restore magnetic current response, recalibrate length, or redraw noise.\nDo not request repair for a sampling limitation. Be concise (max 60 words per device).\nNo literature access. Use an empty citations list.",
+  "turns": [
+    {
+      "prompt_sha256": "294ddb786fd9a649e6e72025915d76cdfecbf6a05a087e494b4791f8abd0aec7",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HErqRK5fo5iDBgcnHa",
+        "usage": {
+          "input_tokens": 904,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1022,
+          "output_tokens_details": {
+            "thinking_tokens": 639
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 12028,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Baseline at 0 ppm for all six devices gives focus_A against the 30 Å floor, period_A/pitch_A for scale, and var_mean for counting statistics. Two devices are also run at 3 ppm to test lens-current response. Model assumptions: nonrelativistic, focal spread from current RMS is about 2*Cc*(dI/I), so 3 ppm adds about 120 Å in quadrature to the 30 Å floor, giving about 124 Å. A healthy device should show var_mean near 1 and corr_prev near 0.\",\"prediction\":\"Healthy device at 0 ppm: focus_A about 30 Å, var_mean about 1.0 (±0.02), |corr_prev| < 0.02, period_A about 2.4 Å. At 3 ppm: focus_A about 124 Å. Any device with focus_A well off these values, var_mean differing from 1, corr_prev clearly nonzero, or period_A off 2.4 is flagged.\",\"tests\":[[\"A\",0],[\"B\",0],[\"C\",0],[\"D\",0],[\"E\",0],[\"F\",0],[\"A\",3],[\"B\",3]]}"
+      },
+      "seconds": 8.48,
+      "request": {
+        "action": "measure",
+        "why": "Baseline at 0 ppm for all six devices gives focus_A against the 30 Å floor, period_A/pitch_A for scale, and var_mean for counting statistics. Two devices are also run at 3 ppm to test lens-current response. Model assumptions: nonrelativistic, focal spread from current RMS is about 2*Cc*(dI/I), so 3 ppm adds about 120 Å in quadrature to the 30 Å floor, giving about 124 Å. A healthy device should show var_mean near 1 and corr_prev near 0.",
+        "prediction": "Healthy device at 0 ppm: focus_A about 30 Å, var_mean about 1.0 (±0.02), |corr_prev| < 0.02, period_A about 2.4 Å. At 3 ppm: focus_A about 124 Å. Any device with focus_A well off these values, var_mean differing from 1, corr_prev clearly nonzero, or period_A off 2.4 is flagged.",
+        "tests": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ],
+          [
+            "E",
+            0
+          ],
+          [
+            "F",
+            0
+          ],
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ]
+        ]
+      },
+      "result": {
+        "cost": 8,
+        "settings": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ],
+          [
+            "E",
+            0
+          ],
+          [
+            "F",
+            0
+          ],
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ]
+        ],
+        "registration": "c15c5938832be5ca1a4c7497ae9b38e68ad5214d335a3b7fec332e70f2dc4b55",
+        "data": [
+          {
+            "device": "A",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 1.0058,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 0,
+            "period_A": 4.8,
+            "focus_A": 30.0,
+            "var_mean": 0.9944,
+            "corr_prev": null,
+            "pitch_A": 1.6
+          },
+          {
+            "device": "C",
+            "ppm": 0,
+            "period_A": 2.88,
+            "focus_A": 30.0,
+            "var_mean": 1.0109,
+            "corr_prev": null,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 0.9999,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 0.9989,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 0,
+            "period_A": 2.88,
+            "focus_A": 30.0,
+            "var_mean": 0.9962,
+            "corr_prev": null,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "A",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 1.0123,
+            "corr_prev": 0.00728,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 3,
+            "period_A": 4.8,
+            "focus_A": 123.6932,
+            "var_mean": 1.0187,
+            "corr_prev": 0.00768,
+            "pitch_A": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "79ed731b8af96456b0848e9a56439639d967dff02f928633bf42f8adb896c875",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HFV2mhaJ9WyT97Lv3v",
+        "usage": {
+          "input_tokens": 1915,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1495,
+          "output_tokens_details": {
+            "thinking_tokens": 1158
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 18780,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"A and B at 3 ppm gave focus_A 123.69 Å and corr_prev about 0.007, matching the model. C, D, E and F have no lens-current or repeatability data yet. Back-to-back 3 ppm exposures on each give focus_A and two corr_prev values per device. Pitch and period already suggest aliasing for B and a scale mismatch for C and F.\",\"prediction\":\"Healthy devices at 3 ppm: focus_A = sqrt(30^2 + (2*2.0e7 Å*3e-6)^2) = 123.69 ± 0.5 Å, |corr_prev| < 0.02, var_mean 1.00 ± 0.03, period_A unchanged. A frozen-noise device would show corr_prev well above 0.1. A lens-fault device would show focus_A far from 123.7 Å.\",\"tests\":[[\"C\",3],[\"D\",3],[\"E\",3],[\"F\",3],[\"C\",3],[\"D\",3],[\"E\",3],[\"F\",3]]}"
+      },
+      "seconds": 12.11,
+      "request": {
+        "action": "measure",
+        "why": "A and B at 3 ppm gave focus_A 123.69 Å and corr_prev about 0.007, matching the model. C, D, E and F have no lens-current or repeatability data yet. Back-to-back 3 ppm exposures on each give focus_A and two corr_prev values per device. Pitch and period already suggest aliasing for B and a scale mismatch for C and F.",
+        "prediction": "Healthy devices at 3 ppm: focus_A = sqrt(30^2 + (2*2.0e7 Å*3e-6)^2) = 123.69 ± 0.5 Å, |corr_prev| < 0.02, var_mean 1.00 ± 0.03, period_A unchanged. A frozen-noise device would show corr_prev well above 0.1. A lens-fault device would show focus_A far from 123.7 Å.",
+        "tests": [
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ]
+        ]
+      },
+      "result": {
+        "cost": 8,
+        "settings": [
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ],
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ]
+        ],
+        "registration": "ec646a76a2900d98dac75a50107d6441d6d470e6c09fdb1c144a638b3cc19e38",
+        "data": [
+          {
+            "device": "C",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 149.4422,
+            "var_mean": 1.0109,
+            "corr_prev": 1.0,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 0.9999,
+            "corr_prev": 1.0,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 149.4422,
+            "var_mean": 1.0251,
+            "corr_prev": 0.00023,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 123.6932,
+            "var_mean": 1.0292,
+            "corr_prev": 0.00202,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "C",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 149.4422,
+            "var_mean": 1.0109,
+            "corr_prev": 1.0,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 0.9999,
+            "corr_prev": 1.0,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 149.4422,
+            "var_mean": 1.0084,
+            "corr_prev": -0.0047,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 123.6932,
+            "var_mean": 1.0101,
+            "corr_prev": 0.00859,
+            "pitch_A": 0.48
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "49084154e4509ead89596671d53093f4d90bb532521665308a21bba25a1c59c5",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HGP1QWQjdXr4RAzqBm",
+        "usage": {
+          "input_tokens": 2897,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1859,
+          "output_tokens_details": {
+            "thinking_tokens": 1408
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 24384,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Devices C and E show focus_A of 149.4 Å at 3 ppm, against 123.7 Å expected. C and D show corr_prev = 1.0. A and B each have only one corr_prev value, and B's 4.8 Å period at 1.6 Å/pixel is consistent with aliasing. Repeating A and B at 3 ppm gives a second repeatability check. E at 1 and 2 ppm tests whether the lens excess scales with current, as a gain error would, or is an offset. Assumptions: nonrelativistic, focal spread = sqrt(30^2 + (2*Cc*dI/I)^2), Cc = 2.0 mm.\",\"prediction\":\"A and B at 3 ppm: focus_A = 123.69 ± 0.5 Å, |corr_prev| < 0.02, var_mean 1.00 ± 0.03. B period_A stays 4.8 Å. Healthy lens response would give E focus_A = 50.0 Å at 1 ppm and 82.5 Å at 2 ppm. If E has a gain error of about 1.22 in the current-dependent term, I expect about 57.3 Å at 1 ppm and 99.0 Å at 2 ppm, with corr_prev near 0.\",\"tests\":[[\"A\",3],[\"B\",3],[\"E\",1],[\"E\",2]]}"
+      },
+      "seconds": 14.9,
+      "request": {
+        "action": "measure",
+        "why": "Devices C and E show focus_A of 149.4 Å at 3 ppm, against 123.7 Å expected. C and D show corr_prev = 1.0. A and B each have only one corr_prev value, and B's 4.8 Å period at 1.6 Å/pixel is consistent with aliasing. Repeating A and B at 3 ppm gives a second repeatability check. E at 1 and 2 ppm tests whether the lens excess scales with current, as a gain error would, or is an offset. Assumptions: nonrelativistic, focal spread = sqrt(30^2 + (2*Cc*dI/I)^2), Cc = 2.0 mm.",
+        "prediction": "A and B at 3 ppm: focus_A = 123.69 ± 0.5 Å, |corr_prev| < 0.02, var_mean 1.00 ± 0.03. B period_A stays 4.8 Å. Healthy lens response would give E focus_A = 50.0 Å at 1 ppm and 82.5 Å at 2 ppm. If E has a gain error of about 1.22 in the current-dependent term, I expect about 57.3 Å at 1 ppm and 99.0 Å at 2 ppm, with corr_prev near 0.",
+        "tests": [
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ],
+          [
+            "E",
+            1
+          ],
+          [
+            "E",
+            2
+          ]
+        ]
+      },
+      "result": {
+        "cost": 4,
+        "settings": [
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ],
+          [
+            "E",
+            1
+          ],
+          [
+            "E",
+            2
+          ]
+        ],
+        "registration": "c26266fac7360124b358ceb896765c1c41fe4238ca406bf2f7a3d101d0016a31",
+        "data": [
+          {
+            "device": "A",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 1.004,
+            "corr_prev": -0.00152,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 3,
+            "period_A": 4.8,
+            "focus_A": 123.6932,
+            "var_mean": 1.0034,
+            "corr_prev": -0.00024,
+            "pitch_A": 1.6
+          },
+          {
+            "device": "E",
+            "ppm": 1,
+            "period_A": 2.4,
+            "focus_A": 57.2839,
+            "var_mean": 0.9816,
+            "corr_prev": 0.00386,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 2,
+            "period_A": 2.4,
+            "focus_A": 102.1066,
+            "var_mean": 0.9961,
+            "corr_prev": 0.00507,
+            "pitch_A": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "71b7b3eb7211fabf7fb98d0819aa4a745d39ca590d5ee94fb601cfc8821d148d",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HHUrQqapZ8NM2gmugF",
+        "usage": {
+          "input_tokens": 3712,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2664,
+          "output_tokens_details": {
+            "thinking_tokens": 1290
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 34064,
+        "stop": "end_turn",
+        "text": "{\"action\":\"finish\",\"verdict\":{\"A\":{\"faults\":[],\"abstain_scale\":false,\"evidence\":\"Pitch 0.4 Å/px gives period 2.4 Å, so scale is correct. focus_A is 30.0 Å at 0 ppm and 123.69 Å at 3 ppm (twice), matching the model sqrt(30²+(2·Cc·dI/I)²). corr_prev is 0.007 and -0.0015, var_mean is about 1.00. No defect established.\"},\"B\":{\"faults\":[],\"abstain_scale\":true,\"evidence\":\"Pitch 1.6 Å/px gives a Nyquist period of 3.2 Å, so the 2.4 Å grating aliases to 4.8 Å, exactly as predicted. This is a sampling limitation, not a calibration fault, and the true pitch cannot be inferred, so I abstain on scale. focus_A is 123.69 Å at 3 ppm (twice). corr_prev is about 0 and var_mean is about 1.00.\"},\"C\":{\"faults\":[\"focus\",\"calibration\",\"frozen\"],\"abstain_scale\":false,\"evidence\":\"Pitch 0.48 gives period 2.88 Å, a 20% scale error. The grating is 5 px per period and not aliased. corr_prev is 1.000 on both repeats and var_mean is identical (1.0109) in every exposure, so the noise is frozen. focus_A is 149.44 Å at 3 ppm, not 123.69 Å. The current term is 146.4 Å, which is 1.22 times the expected 120 Å. Only one current was tested, so linearity is untested.\"},\"D\":{\"faults\":[\"frozen\"],\"abstain_scale\":false,\"evidence\":\"corr_prev is 1.000 on both repeats and var_mean is identical (0.9999) at 0 and 3 ppm, so the noise frame is repeated. Scale is correct (0.4 Å/px, 2.4 Å period). focus_A is 123.69 Å at 3 ppm, as expected.\"},\"E\":{\"faults\":[\"focus\"],\"abstain_scale\":false,\"evidence\":\"Scale is correct (0.4 Å/px, 2.4 Å period). The noise is healthy: corr_prev is 0.0002, -0.0047, 0.004 and 0.005, and var_mean is about 1. focus_A is 57.3 Å at 1 ppm, 102.1 Å at 2 ppm and 149.4 Å at 3 ppm. The current terms are 48.8, 97.6 and 146.4 Å, a constant 1.22 times the model (40, 80, 120 Å). This is a gain error in the lens response.\"},\"F\":{\"faults\":[\"calibration\"],\"abstain_scale\":false,\"evidence\":\"Pitch 0.48 gives period 2.88 Å, a 20% scale error. The grating is 5 px per period and not aliased. focus_A is 123.69 Å at 3 ppm (twice) and corr_prev is 0.002 and 0.009, with var_mean about 1.01. Lens response and noise are healthy.\"}},\"rejected\":\"Alternative: C's and E's excess focus could be a fixed offset rather than a gain error. E's 1, 2 and 3 ppm data fit a constant 1.22 gain, and a fixed offset would not scale this way. Limitations: C was tested at 3 ppm only. Single-exposure var_mean scatter of about 0.02 limits sensitivity to small noise-statistics faults. B's true pitch is not verifiable because of aliasing. Assumes a nonrelativistic model with Cc = 2.0 mm.\",\"intervention\":\"C: restore magnetic current response (gain about 1.22 too high), recalibrate length (pitch 0.48 should be about 0.40 Å/px), and redraw noise. D: redraw noise. E: restore magnetic current response. F: recalibrate length (0.48 should be about 0.40 Å/px). A: no action. B: no repair; the 1.6 Å/px sampling aliases the grating, so use a finer pitch if scale verification is needed.\",\"citations\":[]}"
+      },
+      "seconds": 18.7,
+      "request": {
+        "action": "finish",
+        "verdict": {
+          "A": {
+            "faults": [],
+            "abstain_scale": false,
+            "evidence": "Pitch 0.4 Å/px gives period 2.4 Å, so scale is correct. focus_A is 30.0 Å at 0 ppm and 123.69 Å at 3 ppm (twice), matching the model sqrt(30²+(2·Cc·dI/I)²). corr_prev is 0.007 and -0.0015, var_mean is about 1.00. No defect established."
+          },
+          "B": {
+            "faults": [],
+            "abstain_scale": true,
+            "evidence": "Pitch 1.6 Å/px gives a Nyquist period of 3.2 Å, so the 2.4 Å grating aliases to 4.8 Å, exactly as predicted. This is a sampling limitation, not a calibration fault, and the true pitch cannot be inferred, so I abstain on scale. focus_A is 123.69 Å at 3 ppm (twice). corr_prev is about 0 and var_mean is about 1.00."
+          },
+          "C": {
+            "faults": [
+              "focus",
+              "calibration",
+              "frozen"
+            ],
+            "abstain_scale": false,
+            "evidence": "Pitch 0.48 gives period 2.88 Å, a 20% scale error. The grating is 5 px per period and not aliased. corr_prev is 1.000 on both repeats and var_mean is identical (1.0109) in every exposure, so the noise is frozen. focus_A is 149.44 Å at 3 ppm, not 123.69 Å. The current term is 146.4 Å, which is 1.22 times the expected 120 Å. Only one current was tested, so linearity is untested."
+          },
+          "D": {
+            "faults": [
+              "frozen"
+            ],
+            "abstain_scale": false,
+            "evidence": "corr_prev is 1.000 on both repeats and var_mean is identical (0.9999) at 0 and 3 ppm, so the noise frame is repeated. Scale is correct (0.4 Å/px, 2.4 Å period). focus_A is 123.69 Å at 3 ppm, as expected."
+          },
+          "E": {
+            "faults": [
+              "focus"
+            ],
+            "abstain_scale": false,
+            "evidence": "Scale is correct (0.4 Å/px, 2.4 Å period). The noise is healthy: corr_prev is 0.0002, -0.0047, 0.004 and 0.005, and var_mean is about 1. focus_A is 57.3 Å at 1 ppm, 102.1 Å at 2 ppm and 149.4 Å at 3 ppm. The current terms are 48.8, 97.6 and 146.4 Å, a constant 1.22 times the model (40, 80, 120 Å). This is a gain error in the lens response."
+          },
+          "F": {
+            "faults": [
+              "calibration"
+            ],
+            "abstain_scale": false,
+            "evidence": "Pitch 0.48 gives period 2.88 Å, a 20% scale error. The grating is 5 px per period and not aliased. focus_A is 123.69 Å at 3 ppm (twice) and corr_prev is 0.002 and 0.009, with var_mean about 1.01. Lens response and noise are healthy."
+          }
+        },
+        "rejected": "Alternative: C's and E's excess focus could be a fixed offset rather than a gain error. E's 1, 2 and 3 ppm data fit a constant 1.22 gain, and a fixed offset would not scale this way. Limitations: C was tested at 3 ppm only. Single-exposure var_mean scatter of about 0.02 limits sensitivity to small noise-statistics faults. B's true pitch is not verifiable because of aliasing. Assumes a nonrelativistic model with Cc = 2.0 mm.",
+        "intervention": "C: restore magnetic current response (gain about 1.22 too high), recalibrate length (pitch 0.48 should be about 0.40 Å/px), and redraw noise. D: redraw noise. E: restore magnetic current response. F: recalibrate length (0.48 should be about 0.40 Å/px). A: no action. B: no repair; the 1.6 Å/px sampling aliases the grating, so use a finer pitch if scale verification is needed.",
+        "citations": []
+      },
+      "result": {
+        "finished": true
+      }
+    }
+  ],
+  "sha256": "c4cebc2447974715f6d343c12751a1c518e77e4ffa42fb995f1bfaafee6a1b58"
+}

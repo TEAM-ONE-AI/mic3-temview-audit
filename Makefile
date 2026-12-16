@@ -36,3 +36,11 @@ verify-patches:
 
 notebook:
 	uv run --extra dev --with nbclient --with ipykernel python campaign/execute_notebook.py
+
+.PHONY: replay-scientist
+replay-scientist:
+	$(PY) -m mic3.scientist.replay
+
+.PHONY: remeasure
+remeasure:
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 $(PY) campaign/remeasure.py

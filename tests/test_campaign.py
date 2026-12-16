@@ -46,3 +46,9 @@ def test_trace_reproduces_registered_extremes_and_control():
     assert [p["passed"] for p in trace["sweep"]["points"]] == [False, False, True]
     for point in trace["sweep"]["points"]:
         assert point["predicted"] == h.predictions[point["index"]]
+
+
+def test_each_patch_also_passed_alone():
+    report = json.loads(Path("results/patch_validation.json").read_text())
+    assert set(report["isolated"]) == set(report["checks"])
+    assert all(row["after"] == "PASS" for row in report["isolated"].values())

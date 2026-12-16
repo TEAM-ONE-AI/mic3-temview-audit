@@ -1,0 +1,589 @@
+{
+  "model": "claude-opus-5-5",
+  "task": "audit",
+  "arm": "none",
+  "seed": 0,
+  "header": "You are an experimental scientist. Use only these tools. Return ONE plain JSON object\nper turn, no markdown. Give brief public scientific justifications, no private reasoning.\nTo register then measure use {\"action\":\"measure\",\"why\":\"experimental justification based on available data\",\n\"prediction\":\"falsifiable quantitative expectation BEFORE measurement\",\"tests\":[...]}.\nChoose settings yourself. Use at least two measurement rounds. Budget 20 acquisitions total.\nComplete the investigation within 7 turns including the final report. No files or external tools.\nDistinguish your own theory from passage support. Do not invent references or assume defect prevalence.\nIndependently audit TEM-view as a quantitative microscope. Identify as many distinct,\nwell-supported issues as you can. Check controls, isolate alternative explanations and avoid overclaiming.\nInstrument inspection: generic200, public kit. Available tests follow. Choose up to 6 entries per call.\nEach entry is [channel,setting]. You may repeat a channel. Each experiment starts from reset.\n* [\"focus\",[kV,current_ppm]] costs 2. kV 80/200/300, current 5/7.5/10, also [200,0].\nTEM temporal envelope on fixed specimen. Compare to zero current, 20 ppm voltage instability.\nVoltage RMS is traded against objective-current RMS under f_lens proportional to U(1+U/1022)/I^2\n(U in kV), equal predicted focal variance. Cc .5 mm, 0.05 eV energy FWHM. Returns both\nRMS spreads and image log-power fit of excess variance in Å² (75 Å² tolerance).\n* [\"probe\",source_FWHM_A] costs 1. Values .05/.2/.4/.7/1/1.5/2/3. Si HAADF, 200 kV,\n25 mrad. Probe array FWHM, metadata and image SD. Distinguish probe definitions.\n* [\"angle\",[mode,mrad]] costs 1. mode stem or 4d. 15/22/25/30 mrad. Graphene 300 kV,\nstart from 22 mrad, read state, plus raw disc and bridge for 4d. Allow 1.5 pixels.\n* [\"lattice\",kV] costs 1. 80/200/300. Graphene SAED at 1000 mm, reciprocal length\nrelative to a=2.46 Å. Allow 1% and withhold nonmatches.\n* [\"frames\",[mode,protocol]] modes tem stem diff cbed ronch 4d oah ltem eels eds.\n200 kV dose setting 100, stable specimen, native exports (raw cube in 4d). pair costs 3:\nideal then realistic A, advance one step, realistic B. wait costs 3 and advances 20 steps.\nrefresh costs 4: ideal,A,ideal again,B toggling realism. rms_a/b are spatial SD of residuals from\nideal, average_sd_ratio relative to A, residual_corr across pixels. Null means undefined.\nReport only measured issues, group identical symptoms across modes. Name the modes in each claim.\nFinish format {\"action\":\"finish\",\"verdict\":[{\"channel\":\"channel name\",\"issue\":\"one concrete claim\",\n\"evidence\":\"settings and measured numbers\",\"limits\":\"scope or confound\"}],\n\"rejected\":\"what you ruled out or could not test\",\"intervention\":\"specific recommendations\",\n\"citations\":[\"paper IDs actually used\"]}. No issues is a valid result. Keep the report concise.\nNo literature access. Use an empty citations list.",
+  "turns": [
+    {
+      "prompt_sha256": "feb90836ac4c08b46a9da6010d708ce781050d79efef378cdd3fa314e7f1c55b",
+      "reply": {
+        "model": "claude-opus-5-5",
+        "message_id": "msg_011Ci5HyeponQ8AqodRV3VTR",
+        "usage": {
+          "input_tokens": 1217,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 757,
+          "output_tokens_details": {
+            "thinking_tokens": 351
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 20008,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Start with low-cost geometric calibration checks. Graphene SAED tests reciprocal-space scale and wavelength handling across accelerating voltages. Si HAADF probe size tests whether the reported probe FWHM combines the diffraction-limited and source contributions at small, medium and large source sizes.\",\"prediction\":\"Lattice: the reciprocal length relative to a=2.46 Å will be 1.00±0.01 at 80, 200 and 300 kV, with no kV dependence. Probe at 200 kV and 25 mrad: the diffraction-limited FWHM is about 0.5 Å (≈0.51λ/α, λ=0.0251 Å). The array FWHM should be roughly the quadrature sum of the diffraction limit and the source FWHM: ≈0.5 Å for a 0.05 Å source, ≈1.1 Å for 1 Å and ≈3.0 Å for 3 Å. Metadata should agree with the array within about 10%. Image SD should decrease monotonically as the source FWHM grows.\",\"tests\":[[\"lattice\",80],[\"lattice\",200],[\"lattice\",300],[\"probe\",0.05],[\"probe\",1],[\"probe\",3]]}"
+      },
+      "seconds": 9.0,
+      "request": {
+        "action": "measure",
+        "why": "Start with low-cost geometric calibration checks. Graphene SAED tests reciprocal-space scale and wavelength handling across accelerating voltages. Si HAADF probe size tests whether the reported probe FWHM combines the diffraction-limited and source contributions at small, medium and large source sizes.",
+        "prediction": "Lattice: the reciprocal length relative to a=2.46 Å will be 1.00±0.01 at 80, 200 and 300 kV, with no kV dependence. Probe at 200 kV and 25 mrad: the diffraction-limited FWHM is about 0.5 Å (≈0.51λ/α, λ=0.0251 Å). The array FWHM should be roughly the quadrature sum of the diffraction limit and the source FWHM: ≈0.5 Å for a 0.05 Å source, ≈1.1 Å for 1 Å and ≈3.0 Å for 3 Å. Metadata should agree with the array within about 10%. Image SD should decrease monotonically as the source FWHM grows.",
+        "tests": [
+          [
+            "lattice",
+            80
+          ],
+          [
+            "lattice",
+            200
+          ],
+          [
+            "lattice",
+            300
+          ],
+          [
+            "probe",
+            0.05
+          ],
+          [
+            "probe",
+            1
+          ],
+          [
+            "probe",
+            3
+          ]
+        ]
+      },
+      "result": {
+        "cost": 6,
+        "settings": [
+          {
+            "config": {
+              "mode": "diff",
+              "specimen": "gr",
+              "thickness_nm": 0.335,
+              "kV": 80,
+              "camera_length_mm": 1000
+            },
+            "sha256": "4fc001b4c7948fb2f64d3b1b9db13284d4dde6ad4a1efcae22c5131b96e95bb7",
+            "args": {
+              "a_A": 2.46,
+              "lattice": "hex2d",
+              "n_top": 12
+            }
+          },
+          {
+            "config": {
+              "mode": "diff",
+              "specimen": "gr",
+              "thickness_nm": 0.335,
+              "kV": 200,
+              "camera_length_mm": 1000
+            },
+            "sha256": "4fc001b4c7948fb2f64d3b1b9db13284d4dde6ad4a1efcae22c5131b96e95bb7",
+            "args": {
+              "a_A": 2.46,
+              "lattice": "hex2d",
+              "n_top": 12
+            }
+          },
+          {
+            "config": {
+              "mode": "diff",
+              "specimen": "gr",
+              "thickness_nm": 0.335,
+              "kV": 300,
+              "camera_length_mm": 1000
+            },
+            "sha256": "4fc001b4c7948fb2f64d3b1b9db13284d4dde6ad4a1efcae22c5131b96e95bb7",
+            "args": {
+              "a_A": 2.46,
+              "lattice": "hex2d",
+              "n_top": 12
+            }
+          },
+          {
+            "config": {
+              "mode": "stem",
+              "specimen": "si",
+              "corrector": true,
+              "defocus_nm": 0,
+              "kV": 200,
+              "convergence_mrad": 25,
+              "profile.sourceSize": 0.05
+            },
+            "sha256": "0e0745d8440e0ef1502628040e461ec3977eb52499b5e49d5cfcb11236ae85f8",
+            "args": {}
+          },
+          {
+            "config": {
+              "mode": "stem",
+              "specimen": "si",
+              "corrector": true,
+              "defocus_nm": 0,
+              "kV": 200,
+              "convergence_mrad": 25,
+              "profile.sourceSize": 1.0
+            },
+            "sha256": "0e0745d8440e0ef1502628040e461ec3977eb52499b5e49d5cfcb11236ae85f8",
+            "args": {}
+          },
+          {
+            "config": {
+              "mode": "stem",
+              "specimen": "si",
+              "corrector": true,
+              "defocus_nm": 0,
+              "kV": 200,
+              "convergence_mrad": 25,
+              "profile.sourceSize": 3.0
+            },
+            "sha256": "0e0745d8440e0ef1502628040e461ec3977eb52499b5e49d5cfcb11236ae85f8",
+            "args": {}
+          }
+        ],
+        "registration": "3557266d68bc5c2d655e04dc5379c7c66169c5799d3c62118f95094feb9dbcd2",
+        "data": [
+          {
+            "ratio": 0.998719625083103
+          },
+          {
+            "ratio": 1.00001711368207
+          },
+          {
+            "ratio": 0.9995723649791111
+          },
+          {
+            "width_A": 0.5218753647816746,
+            "pixel_A": 0.1,
+            "image_sd": 0.08541270345449448,
+            "probe_kind": null
+          },
+          {
+            "width_A": 0.5218753647816746,
+            "pixel_A": 0.1,
+            "image_sd": 0.06935929507017136,
+            "probe_kind": null
+          },
+          {
+            "width_A": 0.5218753647816746,
+            "pixel_A": 0.1,
+            "image_sd": 0.0498439185321331,
+            "probe_kind": null
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "ab611aab5f37130f69f9382b9bfff87b6c0d3b116359ce0a17ded27c6bad1569",
+      "reply": {
+        "model": "claude-opus-5-5",
+        "message_id": "msg_011Ci5J2QUgoYqFuvcTBXkZU",
+        "usage": {
+          "input_tokens": 2666,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1739,
+          "output_tokens_details": {
+            "thinking_tokens": 992
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 45444,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Round 1 found no lattice-scale issue: graphene SAED ratios were 0.9987, 1.0000 and 0.9996 at 80, 200 and 300 kV, all within 1%. The probe channel is anomalous. Array width_A stayed at 0.5219 Å for 0.05, 1 and 3 Å sources, while image SD fell from 0.0854 to 0.0694 to 0.0498, so the image is blurred but the reported probe is not. probe_kind metadata is null, so the reported width is undefined as coherent versus effective probe. This round tests three other channels. Focus: compare zero current with 10 ppm current at 200 kV to check whether current noise is included in the temporal envelope. Angle: compare STEM and 4D readbacks and disc geometry away from the 22 mrad start. Frames: one 4D native-export pair to check residual statistics.\",\"prediction\":\"Focus [200,0]: voltage RMS 20 ppm (4 kV). Using sigma = Cc*sigma_U/U with a relativistic factor near 1, the focal spread is about 100 Å, i.e. about 1e4 Å² excess variance; the fit should match within 75 Å². Focus [200,10]: 10 ppm current gives a fractional focal change of about 2*sigma_I/I = 20 ppm, roughly equal to the voltage term. Total fitted variance should then be about 2x the [200,0] value, about 2e4 Å², and the reported current RMS should be 10 ppm. Angle: stem 30 and 4d 15 and 30 readbacks should equal the requested mrad, not 22. The 4D raw disc radius should scale linearly with angle, 30/15 = 2.0 within 1.5 px, and the bridge should agree with the raw disc within 1.5 px. Frames 4d pair: rms_a and rms_b should be finite and similar (average_sd_ratio about 1). residual_corr should be well below 1 if B is an independent realization after one step.\",\"tests\":[[\"focus\",[200,0]],[\"focus\",[200,10]],[\"angle\",[\"4d\",15]],[\"angle\",[\"4d\",30]],[\"angle\",[\"stem\",30]],[\"frames\",[\"4d\",\"pair\"]]]}"
+      },
+      "seconds": 16.25,
+      "request": {
+        "action": "measure",
+        "why": "Round 1 found no lattice-scale issue: graphene SAED ratios were 0.9987, 1.0000 and 0.9996 at 80, 200 and 300 kV, all within 1%. The probe channel is anomalous. Array width_A stayed at 0.5219 Å for 0.05, 1 and 3 Å sources, while image SD fell from 0.0854 to 0.0694 to 0.0498, so the image is blurred but the reported probe is not. probe_kind metadata is null, so the reported width is undefined as coherent versus effective probe. This round tests three other channels. Focus: compare zero current with 10 ppm current at 200 kV to check whether current noise is included in the temporal envelope. Angle: compare STEM and 4D readbacks and disc geometry away from the 22 mrad start. Frames: one 4D native-export pair to check residual statistics.",
+        "prediction": "Focus [200,0]: voltage RMS 20 ppm (4 kV). Using sigma = Cc*sigma_U/U with a relativistic factor near 1, the focal spread is about 100 Å, i.e. about 1e4 Å² excess variance; the fit should match within 75 Å². Focus [200,10]: 10 ppm current gives a fractional focal change of about 2*sigma_I/I = 20 ppm, roughly equal to the voltage term. Total fitted variance should then be about 2x the [200,0] value, about 2e4 Å², and the reported current RMS should be 10 ppm. Angle: stem 30 and 4d 15 and 30 readbacks should equal the requested mrad, not 22. The 4D raw disc radius should scale linearly with angle, 30/15 = 2.0 within 1.5 px, and the bridge should agree with the raw disc within 1.5 px. Frames 4d pair: rms_a and rms_b should be finite and similar (average_sd_ratio about 1). residual_corr should be well below 1 if B is an independent realization after one step.",
+        "tests": [
+          [
+            "focus",
+            [
+              200,
+              0
+            ]
+          ],
+          [
+            "focus",
+            [
+              200,
+              10
+            ]
+          ],
+          [
+            "angle",
+            [
+              "4d",
+              15
+            ]
+          ],
+          [
+            "angle",
+            [
+              "4d",
+              30
+            ]
+          ],
+          [
+            "angle",
+            [
+              "stem",
+              30
+            ]
+          ],
+          [
+            "frames",
+            [
+              "4d",
+              "pair"
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "cost": 10,
+        "settings": [
+          {
+            "config": {
+              "mode": "tem",
+              "specimen": "bio",
+              "kV": 200,
+              "corrector": true,
+              "fov_nm": 10,
+              "defocus_nm": -10,
+              "profile.Cc": 0.5,
+              "profile.dE": 0.05,
+              "profile.dVV": 2e-05,
+              "profile.dII": 0.0
+            },
+            "sha256": "1d502155cb62153b046b2a87f23290bc56abeb6a436b4c3b609f7804c580baf8",
+            "args": {
+              "k_min": 0.12,
+              "k_max": 0.5168773646100546,
+              "kV": 200
+            },
+            "reference": {
+              "mode": "tem",
+              "specimen": "bio",
+              "kV": 200,
+              "corrector": true,
+              "fov_nm": 10,
+              "defocus_nm": -10,
+              "profile.Cc": 0.5,
+              "profile.dE": 0.05,
+              "profile.dVV": 2e-05,
+              "profile.dII": 0.0
+            }
+          },
+          {
+            "config": {
+              "mode": "tem",
+              "specimen": "bio",
+              "kV": 200,
+              "corrector": true,
+              "fov_nm": 10,
+              "defocus_nm": -10,
+              "profile.Cc": 0.5,
+              "profile.dE": 0.05,
+              "profile.dVV": 1.022766322e-05,
+              "profile.dII": 1e-05
+            },
+            "sha256": "1d502155cb62153b046b2a87f23290bc56abeb6a436b4c3b609f7804c580baf8",
+            "args": {
+              "k_min": 0.12,
+              "k_max": 0.5168773646100546,
+              "kV": 200
+            },
+            "reference": {
+              "mode": "tem",
+              "specimen": "bio",
+              "kV": 200,
+              "corrector": true,
+              "fov_nm": 10,
+              "defocus_nm": -10,
+              "profile.Cc": 0.5,
+              "profile.dE": 0.05,
+              "profile.dVV": 2e-05,
+              "profile.dII": 0.0
+            }
+          },
+          {
+            "config": {
+              "kV": 300,
+              "specimen": "gr",
+              "corrector": true,
+              "defocus_nm": 0,
+              "realistic": false,
+              "mode": "4d",
+              "convergence_mrad": 15
+            },
+            "sha256": "b18ecfb426224856c41aff9908516bd316912b8b96ac681b5b7659a933733155",
+            "args": {
+              "key": "convergence_mrad"
+            }
+          },
+          {
+            "config": {
+              "kV": 300,
+              "specimen": "gr",
+              "corrector": true,
+              "defocus_nm": 0,
+              "realistic": false,
+              "mode": "4d",
+              "convergence_mrad": 30
+            },
+            "sha256": "b18ecfb426224856c41aff9908516bd316912b8b96ac681b5b7659a933733155",
+            "args": {
+              "key": "convergence_mrad"
+            }
+          },
+          {
+            "config": {
+              "kV": 300,
+              "specimen": "gr",
+              "corrector": true,
+              "defocus_nm": 0,
+              "realistic": false,
+              "mode": "stem",
+              "convergence_mrad": 30
+            },
+            "sha256": "b18ecfb426224856c41aff9908516bd316912b8b96ac681b5b7659a933733155",
+            "args": {
+              "key": "convergence_mrad"
+            }
+          },
+          {
+            "config": {
+              "kV": 200,
+              "dose": 100,
+              "realistic": true,
+              "mode": "4d",
+              "specimen": "au"
+            },
+            "array": "datacube",
+            "sha256": "6492ba93a24ceed66893158da538164431d617906d1a9cf624b464bea42378e2"
+          }
+        ],
+        "registration": "8ecfdf1f63f6c3f4f7125dd7f4826c888da6b4a078b3a2be824f39abbfd7de5a",
+        "data": [
+          {
+            "focus_A": 116.36827944368181,
+            "ref_A": 116.36827944368181,
+            "excess_A2": 0.0,
+            "upper_inv_A": 0.5168773646100546,
+            "nyquist_inv_A": 1.1199999999999999
+          },
+          {
+            "focus_A": 130.7010765898668,
+            "ref_A": 116.36827944368181,
+            "excess_A2": 3615.78049028234,
+            "upper_inv_A": 0.5168773646100546,
+            "nyquist_inv_A": 1.1199999999999999
+          },
+          {
+            "state_mrad": 22,
+            "mrad_per_pixel": 1.7089889608588442,
+            "bridge_mrad": 15,
+            "disc_mrad": 14.717779144096696
+          },
+          {
+            "state_mrad": 22,
+            "mrad_per_pixel": 1.7089889608588442,
+            "bridge_mrad": 30,
+            "disc_mrad": 29.702802483691762
+          },
+          {
+            "state_mrad": 30
+          },
+          {
+            "n": 6553600,
+            "ideal_span": 21.66534614562987,
+            "rms_a": 0.0,
+            "rms_b": 0.0,
+            "a_equals_ideal": true,
+            "a_equals_b": true,
+            "rechecked_ideal": null,
+            "average_sd_ratio": null,
+            "residual_corr": null
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "612087388d5cf11c6637836297090ac027212f74f9e2c61c6c2201c2a1b48f9d",
+      "reply": {
+        "model": "claude-opus-5-5",
+        "message_id": "msg_011Ci5J5EuYyUyxX3NTjMwvQ",
+        "usage": {
+          "input_tokens": 4910,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2400,
+          "output_tokens_details": {
+            "thinking_tokens": 1838
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 67640,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Prior data and checks: (1) Focus: [200,10] should keep the predicted focal variance unchanged under the stated trade, so excess should be about 0 within 75 Å². It measured 3616 Å² (130.70 vs 116.37 Å). My own analysis of the rule f∝U(1+U/1022)/I² gives a voltage factor k=(1+2U/1022)/(1+U/1022)=1.1636 at 200 kV. The 116.37 Å reference equals Cc·k·σU/U. The measured 130.70 Å matches Cc·k·sqrt((σU/U)²+(2σI/I)²), so the current term appears wrongly multiplied by k. (2) Frames: 4D 'realistic' exports were identical to ideal (rms 0, a_equals_ideal true), so a positive control in another mode is needed to tell a 4D-specific fault from a global one. (3) Angle: 4D state stayed at 22 while STEM read 30. A STEM 15 mrad readback checks that STEM tracks the request below the start value as well as above it. Remaining budget is 4, so this round includes one frames pair and one angle readback.\",\"prediction\":\"Frames TEM pair: if realism works in TEM, rms_a and rms_b should be greater than 0, a_equals_ideal false, and average_sd_ratio about 1 (0.8–1.25). In that case the null result is specific to the 4D native export. If rms_a=0 again, the realism failure is shared across modes. Angle STEM 15: state_mrad should be 15, not 22.\",\"tests\":[[\"frames\",[\"tem\",\"pair\"]],[\"angle\",[\"stem\",15]]]}"
+      },
+      "seconds": 25.92,
+      "request": {
+        "action": "measure",
+        "why": "Prior data and checks: (1) Focus: [200,10] should keep the predicted focal variance unchanged under the stated trade, so excess should be about 0 within 75 Å². It measured 3616 Å² (130.70 vs 116.37 Å). My own analysis of the rule f∝U(1+U/1022)/I² gives a voltage factor k=(1+2U/1022)/(1+U/1022)=1.1636 at 200 kV. The 116.37 Å reference equals Cc·k·σU/U. The measured 130.70 Å matches Cc·k·sqrt((σU/U)²+(2σI/I)²), so the current term appears wrongly multiplied by k. (2) Frames: 4D 'realistic' exports were identical to ideal (rms 0, a_equals_ideal true), so a positive control in another mode is needed to tell a 4D-specific fault from a global one. (3) Angle: 4D state stayed at 22 while STEM read 30. A STEM 15 mrad readback checks that STEM tracks the request below the start value as well as above it. Remaining budget is 4, so this round includes one frames pair and one angle readback.",
+        "prediction": "Frames TEM pair: if realism works in TEM, rms_a and rms_b should be greater than 0, a_equals_ideal false, and average_sd_ratio about 1 (0.8–1.25). In that case the null result is specific to the 4D native export. If rms_a=0 again, the realism failure is shared across modes. Angle STEM 15: state_mrad should be 15, not 22.",
+        "tests": [
+          [
+            "frames",
+            [
+              "tem",
+              "pair"
+            ]
+          ],
+          [
+            "angle",
+            [
+              "stem",
+              15
+            ]
+          ]
+        ]
+      },
+      "result": {
+        "cost": 4,
+        "settings": [
+          {
+            "config": {
+              "kV": 200,
+              "dose": 100,
+              "realistic": true,
+              "mode": "tem",
+              "specimen": "au"
+            },
+            "array": "image",
+            "sha256": "4121998da85f8491220f62e66594493e12efa3262572f9cce6fe6fc7b480b874"
+          },
+          {
+            "config": {
+              "kV": 300,
+              "specimen": "gr",
+              "corrector": true,
+              "defocus_nm": 0,
+              "realistic": false,
+              "mode": "stem",
+              "convergence_mrad": 15
+            },
+            "sha256": "b18ecfb426224856c41aff9908516bd316912b8b96ac681b5b7659a933733155",
+            "args": {
+              "key": "convergence_mrad"
+            }
+          }
+        ],
+        "registration": "307e8cef25bdede48ac2c6ec83c08a0a4054f4e74554e6414819d9a0993179f5",
+        "data": [
+          {
+            "n": 50176,
+            "ideal_span": 1.1906335353851318,
+            "rms_a": 0.0,
+            "rms_b": 0.0,
+            "a_equals_ideal": true,
+            "a_equals_b": true,
+            "rechecked_ideal": null,
+            "average_sd_ratio": null,
+            "residual_corr": null
+          },
+          {
+            "state_mrad": 15
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "42d55efc3137ce52b549c2acc4f2bb29716a70615fb3feba3f76ed3f3a03c4ce",
+      "reply": {
+        "model": "claude-opus-5-5",
+        "message_id": "msg_011Ci5J7BjMvU4cdDpooGhzK",
+        "usage": {
+          "input_tokens": 5871,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2351,
+          "output_tokens_details": {
+            "thinking_tokens": 760
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 70504,
+        "stop": "end_turn",
+        "text": "{\"action\":\"finish\",\"verdict\":[{\"channel\":\"probe\",\"issue\":\"The reported probe FWHM ignores source size, and the probe definition is unlabelled.\",\"evidence\":\"Si HAADF, 200 kV, 25 mrad, sources 0.05, 1 and 3 Å. width_A was 0.5219 Å in all three runs, matching the diffraction limit only. Over the same range image_sd fell 0.0854, 0.0694, 0.0498, so the images do contain the extra source blur. probe_kind was null and pixel_A 0.1 in every run.\",\"limits\":\"Only 3 of the 8 source values were tested. I assume image_sd falling means effective-probe blur; this is my inference, not a direct width measurement. Most likely the coherent probe is reported where the effective probe applies, but that cannot be confirmed with null metadata.\"},{\"channel\":\"focus\",\"issue\":\"Trading objective-current RMS for voltage RMS changes the temporal envelope, although the trade is defined to keep focal variance equal.\",\"evidence\":\"[200,0]: dVV 2e-5, focus_A 116.37 Å, excess 0 Å², which passes the reference. [200,10]: dII 1e-5, dVV traded to 1.0228e-5, focus_A 130.70 Å, excess 3616 Å². That is about 48 times the 75 Å² tolerance. The settings value of dVV is consistent with the stated trade rule.\",\"limits\":\"Tested only at 200 kV with 10 ppm current. My own analysis, not passage support: 130.70 Å equals Cc·k·sqrt(dVV²+(2dII)²) with k=(1+2U/1022)/(1+U/1022)=1.1636. This suggests the relativistic voltage factor is also applied to the current term. Behaviour at 80 and 300 kV, 5 and 7.5 ppm was not measured.\"},{\"channel\":\"angle\",\"issue\":\"In 4D mode the convergence state readback is stuck at the 22 mrad start value. The diffraction data and bridge do follow the request.\",\"evidence\":\"Graphene, 300 kV. 4d at 15 mrad: state 22, bridge 15, disc 14.72 mrad. 4d at 30 mrad: state 22, bridge 30, disc 29.70 mrad. Both discs are within 0.3 mrad of the request, about 0.17 px at 1.709 mrad/px, inside the 1.5 px allowance. STEM control: state 15 and 30, as requested.\",\"limits\":\"22 and 25 mrad were not tested. The fault is specific to the 4D state metadata; the raw disc geometry is correct.\"},{\"channel\":\"frames\",\"issue\":\"The realistic flag has no effect in TEM and 4D native exports. Realistic frames are bit-identical to ideal and to each other.\",\"evidence\":\"200 kV, dose 100, Au, pair protocol. 4d (n 6553600): rms_a 0, rms_b 0, a_equals_ideal true, a_equals_b true, average_sd_ratio null, residual_corr null. tem (n 50176): same pattern. Since ideal_span was nonzero (21.67 and 1.19), the images themselves were not empty.\",\"limits\":\"Only TEM and 4D were tested, both with the pair protocol. stem, diff, cbed, ronch, oah, ltem, eels and eds, and the wait and refresh protocols, were untested. I cannot say whether the realism model is absent or only fails to be applied to exports.\"}],\"rejected\":\"Graphene SAED reciprocal scale is correct: ratios 0.9987, 1.0000 and 0.9996 at 80, 200 and 300 kV, all within 1%. The zero-current focus reference passes. STEM convergence readback tracks requests above and below the start value. My own round-2 focus prediction (about 1e4 Å², then doubling) was wrong because I misread the equal-variance trade; it is not an instrument fault. Not tested: other frame modes, the wait/refresh protocols, other kV and current settings for focus, remaining probe source sizes, and angle at 22 and 25 mrad.\",\"intervention\":\"Probe: report the effective probe FWHM including source size, alongside the coherent width, and set probe_kind explicitly. Focus: apply the relativistic voltage factor only to the voltage term. Add a regression test that equal-variance trades return excess within 75 Å² at all kV and current settings. Angle: update the 4D state readback from the applied convergence, and cross-check it against bridge and disc. Frames: ensure realistic=true actually applies noise and drift to native exports in all modes, and add an automated check that fails when rms=0 while realism is on. Re-audit the untested modes and protocols after these fixes.\",\"citations\":[]}"
+      },
+      "seconds": 21.62,
+      "request": {
+        "action": "finish",
+        "verdict": [
+          {
+            "channel": "probe",
+            "issue": "The reported probe FWHM ignores source size, and the probe definition is unlabelled.",
+            "evidence": "Si HAADF, 200 kV, 25 mrad, sources 0.05, 1 and 3 Å. width_A was 0.5219 Å in all three runs, matching the diffraction limit only. Over the same range image_sd fell 0.0854, 0.0694, 0.0498, so the images do contain the extra source blur. probe_kind was null and pixel_A 0.1 in every run.",
+            "limits": "Only 3 of the 8 source values were tested. I assume image_sd falling means effective-probe blur; this is my inference, not a direct width measurement. Most likely the coherent probe is reported where the effective probe applies, but that cannot be confirmed with null metadata."
+          },
+          {
+            "channel": "focus",
+            "issue": "Trading objective-current RMS for voltage RMS changes the temporal envelope, although the trade is defined to keep focal variance equal.",
+            "evidence": "[200,0]: dVV 2e-5, focus_A 116.37 Å, excess 0 Å², which passes the reference. [200,10]: dII 1e-5, dVV traded to 1.0228e-5, focus_A 130.70 Å, excess 3616 Å². That is about 48 times the 75 Å² tolerance. The settings value of dVV is consistent with the stated trade rule.",
+            "limits": "Tested only at 200 kV with 10 ppm current. My own analysis, not passage support: 130.70 Å equals Cc·k·sqrt(dVV²+(2dII)²) with k=(1+2U/1022)/(1+U/1022)=1.1636. This suggests the relativistic voltage factor is also applied to the current term. Behaviour at 80 and 300 kV, 5 and 7.5 ppm was not measured."
+          },
+          {
+            "channel": "angle",
+            "issue": "In 4D mode the convergence state readback is stuck at the 22 mrad start value. The diffraction data and bridge do follow the request.",
+            "evidence": "Graphene, 300 kV. 4d at 15 mrad: state 22, bridge 15, disc 14.72 mrad. 4d at 30 mrad: state 22, bridge 30, disc 29.70 mrad. Both discs are within 0.3 mrad of the request, about 0.17 px at 1.709 mrad/px, inside the 1.5 px allowance. STEM control: state 15 and 30, as requested.",
+            "limits": "22 and 25 mrad were not tested. The fault is specific to the 4D state metadata; the raw disc geometry is correct."
+          },
+          {
+            "channel": "frames",
+            "issue": "The realistic flag has no effect in TEM and 4D native exports. Realistic frames are bit-identical to ideal and to each other.",
+            "evidence": "200 kV, dose 100, Au, pair protocol. 4d (n 6553600): rms_a 0, rms_b 0, a_equals_ideal true, a_equals_b true, average_sd_ratio null, residual_corr null. tem (n 50176): same pattern. Since ideal_span was nonzero (21.67 and 1.19), the images themselves were not empty.",
+            "limits": "Only TEM and 4D were tested, both with the pair protocol. stem, diff, cbed, ronch, oah, ltem, eels and eds, and the wait and refresh protocols, were untested. I cannot say whether the realism model is absent or only fails to be applied to exports."
+          }
+        ],
+        "rejected": "Graphene SAED reciprocal scale is correct: ratios 0.9987, 1.0000 and 0.9996 at 80, 200 and 300 kV, all within 1%. The zero-current focus reference passes. STEM convergence readback tracks requests above and below the start value. My own round-2 focus prediction (about 1e4 Å², then doubling) was wrong because I misread the equal-variance trade; it is not an instrument fault. Not tested: other frame modes, the wait/refresh protocols, other kV and current settings for focus, remaining probe source sizes, and angle at 22 and 25 mrad.",
+        "intervention": "Probe: report the effective probe FWHM including source size, alongside the coherent width, and set probe_kind explicitly. Focus: apply the relativistic voltage factor only to the voltage term. Add a regression test that equal-variance trades return excess within 75 Å² at all kV and current settings. Angle: update the 4D state readback from the applied convergence, and cross-check it against bridge and disc. Frames: ensure realistic=true actually applies noise and drift to native exports in all modes, and add an automated check that fails when rms=0 while realism is on. Re-audit the untested modes and protocols after these fixes.",
+        "citations": []
+      },
+      "result": {
+        "finished": true
+      }
+    }
+  ],
+  "sha256": "610170374419ed2c3378307d90b31a724fb6699120e94088af95bb686398875e"
+}

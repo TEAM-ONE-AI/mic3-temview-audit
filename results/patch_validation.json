@@ -27,8 +27,8 @@
       "failed_check": "assert not equal and abs(ratio - .5) < .05, (mode, ratio)",
       "after": "PASS",
       "averaged_rms_ratios": [
-        0.49797425871727174,
-        0.5009639238575416
+        0.49925464115867524,
+        0.4982823823120826
       ],
       "patch_sha256": "0f1ba75e730021f27407724888ecfcbe0c0ac58ef513265f0ebff0f93694abda"
     },
@@ -38,6 +38,31 @@
       "after": "PASS",
       "max_state_error_mrad": 0,
       "patch_sha256": "4763031ac16cd4b44e7377ae26ccb6b4f6e6afb49055a3c74c36e2070d6355eb"
+    }
+  },
+  "isolated": {
+    "01-lens-current": {
+      "after": "PASS",
+      "max_abs_excess_A2": 0.0
+    },
+    "02-realistic-image-noise": {
+      "after": "PASS",
+      "changing_arrays": 9
+    },
+    "03-stem-probe-readout": {
+      "after": "PASS",
+      "labelled_source_widths": 8
+    },
+    "04-frozen-exposures": {
+      "after": "PASS",
+      "averaged_rms_ratios": [
+        0.5014191103281244,
+        0.5003867031958112
+      ]
+    },
+    "05-4d-convergence": {
+      "after": "PASS",
+      "max_state_error_mrad": 0
     }
   },
   "preserved": {

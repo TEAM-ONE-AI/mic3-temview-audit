@@ -197,3 +197,10 @@ Each entry links a scientific question to the cited paper, relevant passage, app
 - **Evidence Passage:** > One result of this work is to prefer the original Scherzer defocus over the Scherzer defocus taught today if a large DoF matters in non-aberration-corrected instruments.
 - **Decision Changed:** Pre-registered prediction scherzer_nm(profile_CsUnc, kV, 1) = [-60.065120417534125, -84.94490792004987, -120.13024083506825, -46.54948995346079, -65.8309200137344, -93.09897990692158, -41.24316973987009, -58.32665000137992, -82.48633947974018] with tolerance abs=0.06; equation: \Delta f_{Sch} = -1.2\sqrt{C_s\lambda}\ (\text{extended});\ -\sqrt{4C_s\lambda/3}\ (\text{original})
 - **Recorded:** `2026-12-15T21:43:55.912083+00:00`
+
+## 29. Sonnet 5.5 live audit, turn 3. Does the STEM probe definition include the source distribution?
+- **Citation:** A holographic method to measure the source size broadening in STEM. Verbeeck et al. (2012) [valency:22796557] (https://doi.org/10.1016/j.ultramic.2012.05.007)
+- **Applicable Conditions:** Si HAADF-STEM, 200 kV, 25 mrad. See results/scientist/sonnet-audit-live.json, turns 3–5.
+- **Evidence Passage:** > Source size broadening is an important resolution limiting effect in modern STEM experiments.
+- **Decision Changed:** After the probe-specific search, Sonnet selected source FWHM 0.4 versus 2 Å, then 0.05 Å after finding an unchanged probe width. It compared image SD with probe width to distinguish definitions. The abstract motivates testing source broadening. It does not specify the exported array or establish a Gaussian response.
+- **Recorded:** `2026-12-16T11:15:17.137096+00:00`

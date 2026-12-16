@@ -1,8 +1,32 @@
-# TEM-view physics audit · Challenge 3.9
+# PhysAudit · Can an AI scientist tell when its microscope is wrong?
 
 **Five reproducible discrepancies, 28 registered hypotheses and 107 passing control measurements preserved after patching.** The most consequential optics error reduces graphene first-ring amplitude by 37% in a matched abTEM comparison. A second experiment shows why a realistic-looking noise pattern can still give the wrong answer when a student averages frames.
 
 [Executed notebook](notebooks/reproduce.ipynb) · [Patch validation](results/patch_validation.json) · [Issue drafts](issues) · [Valency decision log](provenance/PROVENANCE.md) · [MCP replay](results/mcp_replay.json)
+
+## What Claude decided
+
+We gave Claude a virtual microscope, a menu of calibrated experiments and **20 acquisitions**. It chose settings, registered numerical predictions, saw the results and chose follow-ups. It had no access to the simulator source, our reports or the answer key. A local controller queried Valency MCP on Claude’s behalf. This is a retrospective test of independent diagnosis on TEM-view, using experiments designed during the original audit.
+
+[**Read the experiment log**](results/scientist/REPORT.md) · [**Run your own auditor**](SCIENTIST.md) · [Sonnet’s live trace](results/scientist/sonnet-audit-live.json)
+
+**One decision you can replay.** Sonnet measured 2,036 Å² excess focal variance at 200 kV and 7.5 ppm, against a prediction of zero. It dropped further lattice tests after three passes and increased the current fluctuation to 10 ppm. The excess rose to 3,616 Å², close to the 3,620 Å² expected by scaling its first observation quadratically. When it needed a definition of source broadening, it searched Valency again. It tested 0.4 and 2 Å source widths, then added 0.05 Å after the exported probe stayed fixed. [Literature and decision record](provenance/PROVENANCE.md#29-sonnet-55-live-audit-turn-3-does-the-stem-probe-definition-include-the-source-distribution)
+
+### How many issues did each model report and substantiate?
+
+Each cell shows two separate runs on the same TEM-view revision. Each run could identify up to five previously confirmed discrepancies.
+
+| Model | Without search | Live Valency MCP | What differed |
+|---|---:|---:|---|
+| Sonnet 5.5 | 4, 3 | 4, 4 | Missed 02 in the second run without search |
+| Opus 5.5 | 4, 4 | 4, 4 | Also suggested a fit bias once. We withheld it. |
+| Fable 5.2 | 3, 4 | 4, 4 | Missed 02 in the first run without search |
+
+Every run identified **01, 03 and 05**. Ten also found **02**. None established **04**. This gives 24 supported diagnoses with retrieval and 22 without, across six runs each. Two runs per condition cannot establish a retrieval advantage. Five broad runs needed a report-only retry after hitting the output limit. The record preserves failed calls and their cost. All 33 runs, including synthetic tests and pilots, cost an estimated **$14.22** in Claude tokens.
+
+On six blind synthetic instruments all models and a fixed analytical baseline scored 6/6 with sampling metadata. Hiding pixel pitch reduced Sonnet and Opus to 4/6 with live retrieval. Both withheld two real calibration diagnoses. [Methods, limits and reproduction](SCIENTIST.md)
+
+Run `make replay-scientist` to verify all transcripts offline. Run `make remeasure` to repeat Sonnet’s 20 acquisitions on TEM-view without model or literature credentials. Setup is under [Reproduce](#reproduce).
 
 ## Audit scorecard
 
@@ -47,7 +71,7 @@ Severity reflects the consequence for a user performing the measurement in the r
 
 [All frozen designs](results/audit/hypotheses) and [raw sweep summaries](results/audit/sweeps) include failed fits and exclusions. The 28 registrations use 14 distinct observables and nine distinct archived literature records. Multiple designs reuse the same passage. The second campaign was registered after the first three findings were localized. New source inspection was restricted to confirmed discrepancies after the second evidence lock.
 
-## How the agent works
+## Original investigation and MCP protocol
 
 The original Claude-led investigation used Valency MCP to select physical priors. The [local MCP server](src/mic3/mcp_server.py) lets a client inspect, register and measure hypotheses. **Run `make replay-mcp` to replay the tool protocol without a model key.** It starts a real stdio client and server in a temporary registry. It reuses the saved design. No model is asked to regenerate the hypothesis, and no new literature query is sent.
 
@@ -64,7 +88,7 @@ The original Claude-led investigation used Valency MCP to select physical priors
 
 ## Tested patches
 
-Run `make verify-patches` to export the pinned Git object into a temporary directory, let the official kit initialize it, run each script with `--check-fix`, apply [the five patches](patches) together and repeat. Each physical assertion fails before and passes after. The [validation log](results/patch_validation.json) includes patch hashes and every retained control index. The test covers 107 passing points across ten sweeps, including the two single-frame noise controls that fail independence. It does not certify the entire simulator.
+Run `make verify-patches` to export the pinned Git object into a temporary directory, let the official kit initialize it, run each script with `--check-fix`, test each [patch](patches) separately against its own assertion, then apply all five together and repeat. Each physical assertion fails before and passes after. The [validation log](results/patch_validation.json) includes patch hashes and every retained control index. The test covers 107 passing points across ten sweeps, including the two single-frame noise controls that fail independence. It does not certify the entire simulator.
 
 Patch 02 is an ideal unit-gain counting example. Its full-field and unity-collection assumptions need detector-specific calibration before quantitative use. Patch 03 labels the coherent array and leaves the scan physics intact. The vendor checkout remains untouched by the harness. Issue drafts are ready for review and have not been filed.
 

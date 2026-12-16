@@ -1,0 +1,553 @@
+{
+  "model": "claude-sonnet-5-5",
+  "task": "blind",
+  "arm": "static",
+  "seed": 9137,
+  "header": "You are an experimental scientist. Use only these tools. Return ONE plain JSON object\nper turn, no markdown. Give brief public scientific justifications, no private reasoning.\nTo register then measure use {\"action\":\"measure\",\"why\":\"experimental justification based on available data\",\n\"prediction\":\"falsifiable quantitative expectation BEFORE measurement\",\"tests\":[...]}.\nChoose settings yourself. Use at least two measurement rounds. Budget 20 acquisitions total.\nComplete the investigation within 7 turns including the final report. No files or external tools.\nDistinguish your own theory from passage support. Do not invent references or assume defect prevalence.\nAudit six anonymous synthetic microscopes A B C D E F. Decide which need intervention.\nInspect repeatability, scale calibration and lens-current response. Some, all or none may have\nmultiple faults. Never assume a fixed number. Every exposure images a certified 2.4 Å sinusoidal\ngrating on a flat field, with expected mean 400 counts/pixel and unit-gain counting statistics.\nperiod_A is the dominant FFT period using reported scale (no alias correction).\nIf provided, pitch_A is reported Å/pixel. No magnification change is available.\ncorr_prev is Pearson correlation of counting residuals with the preceding frame on that device,\nafter subtraction of the known noiseless target. var_mean is spatial residual variance / mean.\nfocus_A is RMS focal spread in Å. Independent fixed RMS floor 30 Å. Magnetic lens,\nCc=2.0 mm defined per fractional kinetic energy change in the nonrelativistic limit.\nOnly objective current RMS varies. Apply your own physical model and state its assumptions.\nEach test is [device,current_ppm], one exposure at integer 0 through 3 ppm. Repeat entries allowed.\nAt most 8 exposures per call. Design follow-ups. Finish with one JSON object:\n{\"action\":\"finish\",\"verdict\":{\"A\":{\"faults\":[],\"abstain_scale\":false,\"evidence\":\"numbers and why\"},...},\n\"rejected\":\"alternative and limitation\",\"intervention\":\"specific recommendations\",\"citations\":[\"ids consulted\"]}.\nInclude all devices. Allowed fault codes: focus, calibration, frozen. Empty list for no established\ndefect. abstain_scale true if no defensible calibration inference. Each reported fault requests\nthe corresponding intervention: restore magnetic current response, recalibrate length, or redraw noise.\nDo not request repair for a sampling limitation. Be concise (max 60 words per device).\nStatic passages: [{\"citation\":\"Beam alignment and related problems of spherical aberration corrected high-resolution TEM images — Hu, J, Tanaka, N (2000) [valency:11110471]\",\"id\":\"11110471\",\"passage\":\"the Scherzer resolution ... is still inevitably limited by the influence of some other electron optical factors, such as chromatic aberration coefficient of objective lens (C(c)), beam divergence and alignment, incident electron energy spread (deltaE), and the instability of accelerating voltage (deltaV) and of lens current (deltaI). Depending on the image resolution guaranteed by C(s) correction, the defocus spread caused by C(c), deltaV, deltaI and deltaE would need to be reduced.\"},{\"citation\":\"Ranking TEM cameras by their response to electron shot noise. — Grob, Patricia, Bean, Derek, Typke, Dieter, Li, Xueming (2013), doi:10.1016/j.ultramic.2013.01.003 [valency:23747527]\",\"id\":\"23747527\",\"passage\":\"the excess noise due to stochastic variations in the magnitude of the response of the camera (for single-electron events) is characterized by the amount to which the appropriately normalized power spectrum does, or does not, exceed the total number of electrons in the image.\"},{\"citation\":\"An applied noise model for scintillation-based CCD detectors in transmission electron microscopy. — Zietlow, Christian, Lindner, Jörg K N (2025), doi:10.1038/s41598-025-85982-4 [valency:39885260]\",\"id\":\"39885260\",\"passage\":\"The Poisson noise, arising from the quantized nature of the beam electrons, gets correlated by this convolution, which allows to reconstruct the detector PSF based on the Wiener-Khinchin theorem and the Pearson correlation coefficients under homogeneous illumination conditions.\"},{\"citation\":\"Comparison of optimal performance at 300 keV of three direct electron detectors for use in low dose electron microscopy — G. McMullan, A.R. Faruqi, D. Clare, R. Henderson (2014), doi:10.1016/j.ultramic.2014.08.002 [valency:1406.1389]\",\"id\":\"1406.1389\",\"passage\":\"Results at 300 keV for both the modulation transfer function (MTF) and detective quantum efficiency (DQE) are presented. Of these, the DQE is the most important in the study of radiation sensitive samples where detector performance is crucial. We find that all three detectors have a better DQE than film. The K2 Summit has the best DQE at low spatial frequencies but with increasing spatial frequency its DQE falls below that of the Falcon II.\"},{\"citation\":\"Fast, robust, and accurate determination of transmission electron microscopy contrast transfer function. — Sorzano, C O S, Jonic, S, Núñez-Ramírez, R, Boisset, N (2007) [valency:17911028]\",\"id\":\"17911028\",\"passage\":\"Transmission electron microscopy, as most imaging devices, introduces optical aberrations that in the case of thin specimens are usually modeled in Fourier space by the so-called contrast transfer function (CTF). Accurate determination of the CTF is crucial for its posterior correction.\"},{\"citation\":\"Accurate d-spacings from zero-order Laue zone patterns. — Le Page, Y (1992) [valency:1472752]\",\"id\":\"1472752\",\"passage\":\"Valid vectors from the origin spot to any spot in the plane of the film are integer linear combinations of the two selected unit vectors. Accurate lengths and standard deviations for such vectors therefore can be calculated from the least-squares results. Corresponding d-spacings can then be calculated from the vector lengths on the film and the camera constant.\"},{\"citation\":\"Depth of field in phase-contrast transmission electron microscopy. — Börrnert, Felix (2026), doi:10.1016/j.micron.2026.104003 [valency:41698291]\",\"id\":\"41698291\",\"passage\":\"One result of this work is to prefer the original Scherzer defocus over the Scherzer defocus taught today if a large DoF matters in non-aberration-corrected instruments.\"},{\"citation\":\"On the optimum probe in aberration corrected ADF-STEM. — Kirkland, Earl J (2011), doi:10.1016/j.ultramic.2011.09.002 [valency:21939617]\",\"id\":\"21939617\",\"passage\":\"New aberration correctors present new challenges in optimizing (minimizing) the probe size in the STEM (Scanning Transmission Electron Microscope). A small probe is important for high resolution imaging and analytical microscopy. Some effects of aperture size, corrector accuracy, and higher order aberrations on probe size and image artifacts are calculated.\"},{\"citation\":\"A holographic method to measure the source size broadening in STEM. — Verbeeck, Jo, Béché, Armand, Van den Broek, Wouter (2012), doi:10.1016/j.ultramic.2012.05.007 [valency:22796557]\",\"id\":\"22796557\",\"passage\":\"Source size broadening is an important resolution limiting effect in modern STEM experiments.\"}]",
+  "turns": [
+    {
+      "prompt_sha256": "b10ef09a63100b47c236c682eb2a9570018984729ffae0bd061e4b99a792bfe4",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HA67EoAy4Dzf5kua9Z",
+        "usage": {
+          "input_tokens": 2611,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "thinking_tokens": 994
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 18942,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Baseline round. At 0 ppm current noise, a healthy lens should show only the 30 Å floor. This round also gives the first repeatability checks (corr_prev, var_mean) and scale checks (period_A, pitch_A) for every device. Two 3 ppm exposures on A and B check the current response early.\",\"prediction\":\"Assumptions: Δf = Cc·2σI/I, added in quadrature to the 30 Å floor; Cc = 2e7 Å. Healthy devices at 0 ppm: focus_A ≈ 30 Å, corr_prev ≈ 0 ± 0.01, var_mean ≈ 1.0 ± 0.05, mean ≈ 400, period_A ≈ 2.40 Å. At 3 ppm a healthy lens gives focus_A ≈ 124 Å. Deviations of more than 10% in focus or period, corr_prev above 0.05, or var_mean far from 1 indicate faults.\",\"tests\":[[\"A\",0],[\"B\",0],[\"C\",0],[\"D\",0],[\"E\",0],[\"F\",0],[\"A\",3],[\"B\",3]]}"
+      },
+      "seconds": 10.91,
+      "request": {
+        "action": "measure",
+        "why": "Baseline round. At 0 ppm current noise, a healthy lens should show only the 30 Å floor. This round also gives the first repeatability checks (corr_prev, var_mean) and scale checks (period_A, pitch_A) for every device. Two 3 ppm exposures on A and B check the current response early.",
+        "prediction": "Assumptions: Δf = Cc·2σI/I, added in quadrature to the 30 Å floor; Cc = 2e7 Å. Healthy devices at 0 ppm: focus_A ≈ 30 Å, corr_prev ≈ 0 ± 0.01, var_mean ≈ 1.0 ± 0.05, mean ≈ 400, period_A ≈ 2.40 Å. At 3 ppm a healthy lens gives focus_A ≈ 124 Å. Deviations of more than 10% in focus or period, corr_prev above 0.05, or var_mean far from 1 indicate faults.",
+        "tests": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ],
+          [
+            "E",
+            0
+          ],
+          [
+            "F",
+            0
+          ],
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ]
+        ]
+      },
+      "result": {
+        "cost": 8,
+        "settings": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ],
+          [
+            "E",
+            0
+          ],
+          [
+            "F",
+            0
+          ],
+          [
+            "A",
+            3
+          ],
+          [
+            "B",
+            3
+          ]
+        ],
+        "registration": "208470d4a37f5998f6b2676ee20d3638920d33fd72e8f974bc403f7d1857ecb2",
+        "data": [
+          {
+            "device": "A",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 1.0058,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 0,
+            "period_A": 4.8,
+            "focus_A": 30.0,
+            "var_mean": 0.9944,
+            "corr_prev": null,
+            "pitch_A": 1.6
+          },
+          {
+            "device": "C",
+            "ppm": 0,
+            "period_A": 2.88,
+            "focus_A": 30.0,
+            "var_mean": 1.0109,
+            "corr_prev": null,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 0.9999,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 0,
+            "period_A": 2.4,
+            "focus_A": 30.0,
+            "var_mean": 0.9989,
+            "corr_prev": null,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 0,
+            "period_A": 2.88,
+            "focus_A": 30.0,
+            "var_mean": 0.9962,
+            "corr_prev": null,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "A",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 1.0123,
+            "corr_prev": 0.00728,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 3,
+            "period_A": 4.8,
+            "focus_A": 123.6932,
+            "var_mean": 1.0187,
+            "corr_prev": 0.00768,
+            "pitch_A": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "32a0caca470c2c0c307f80bbb77e9be5f5919808f21add76a7f841f1c6f1d611",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HAtgBk6nxeZ6t4qoWq",
+        "usage": {
+          "input_tokens": 3614,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 1962,
+          "output_tokens_details": {
+            "thinking_tokens": 1468
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 26848,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Baseline: A, D and E report 2.4 Å at 0.4 Å/px. C and F report 2.88 Å at 0.48 Å/px, which is 6 px per period, so the true pitch looks like 0.4 Å/px (possible calibration fault). B reports 4.8 Å at 1.6 Å/px, which is the aliased value expected for a 2.4 Å grating (sampling limit, not necessarily calibration). A and B gave 123.69 Å at 3 ppm, matching the model. C-F still need a current-response check, and every device except A and B needs at least two frames for corr_prev. I will test C-F at 3 ppm, then at 2 ppm to check the current dependence and repeatability.\",\"prediction\":\"Healthy model: focus_A = sqrt(30^2+(2e7*2*ppm*1e-6)^2), so 123.69 Å at 3 ppm and 85.4 Å at 2 ppm. A device deviating by more than 10% has a current-response fault. Healthy corr_prev is 0 ± 0.02 and var_mean is 1.00 ± 0.03. A frozen-noise device would show corr_prev well above 0.1. Period_A should stay at 2.4 for D and E and 2.88 for C and F, giving no new scale information beyond the baseline.\",\"tests\":[[\"C\",3],[\"D\",3],[\"E\",3],[\"F\",3],[\"C\",2],[\"D\",2],[\"E\",2],[\"F\",2]]}"
+      },
+      "seconds": 16.38,
+      "request": {
+        "action": "measure",
+        "why": "Baseline: A, D and E report 2.4 Å at 0.4 Å/px. C and F report 2.88 Å at 0.48 Å/px, which is 6 px per period, so the true pitch looks like 0.4 Å/px (possible calibration fault). B reports 4.8 Å at 1.6 Å/px, which is the aliased value expected for a 2.4 Å grating (sampling limit, not necessarily calibration). A and B gave 123.69 Å at 3 ppm, matching the model. C-F still need a current-response check, and every device except A and B needs at least two frames for corr_prev. I will test C-F at 3 ppm, then at 2 ppm to check the current dependence and repeatability.",
+        "prediction": "Healthy model: focus_A = sqrt(30^2+(2e7*2*ppm*1e-6)^2), so 123.69 Å at 3 ppm and 85.4 Å at 2 ppm. A device deviating by more than 10% has a current-response fault. Healthy corr_prev is 0 ± 0.02 and var_mean is 1.00 ± 0.03. A frozen-noise device would show corr_prev well above 0.1. Period_A should stay at 2.4 for D and E and 2.88 for C and F, giving no new scale information beyond the baseline.",
+        "tests": [
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "E",
+            2
+          ],
+          [
+            "F",
+            2
+          ]
+        ]
+      },
+      "result": {
+        "cost": 8,
+        "settings": [
+          [
+            "C",
+            3
+          ],
+          [
+            "D",
+            3
+          ],
+          [
+            "E",
+            3
+          ],
+          [
+            "F",
+            3
+          ],
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "E",
+            2
+          ],
+          [
+            "F",
+            2
+          ]
+        ],
+        "registration": "7835a4cec1ff40230605876ead9ba09423471cba66056bdc84455faedb55d14c",
+        "data": [
+          {
+            "device": "C",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 149.4422,
+            "var_mean": 1.0109,
+            "corr_prev": 1.0,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 123.6932,
+            "var_mean": 0.9999,
+            "corr_prev": 1.0,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 3,
+            "period_A": 2.4,
+            "focus_A": 149.4422,
+            "var_mean": 1.0251,
+            "corr_prev": 0.00023,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 3,
+            "period_A": 2.88,
+            "focus_A": 123.6932,
+            "var_mean": 1.0292,
+            "corr_prev": 0.00202,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "C",
+            "ppm": 2,
+            "period_A": 2.88,
+            "focus_A": 102.1066,
+            "var_mean": 1.0109,
+            "corr_prev": 1.0,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "D",
+            "ppm": 2,
+            "period_A": 2.4,
+            "focus_A": 85.44,
+            "var_mean": 0.9999,
+            "corr_prev": 1.0,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "E",
+            "ppm": 2,
+            "period_A": 2.4,
+            "focus_A": 102.1066,
+            "var_mean": 1.0084,
+            "corr_prev": -0.0047,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "F",
+            "ppm": 2,
+            "period_A": 2.88,
+            "focus_A": 85.44,
+            "var_mean": 1.0101,
+            "corr_prev": 0.00859,
+            "pitch_A": 0.48
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "e1ae6f8c12e38e6ac592bae22e52a259aca841579c6f85e9b53b98b4cae2aeb8",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HC6pD6FmDWWxtDaej8",
+        "usage": {
+          "input_tokens": 4746,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2080,
+          "output_tokens_details": {
+            "thinking_tokens": 1759
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 30292,
+        "stop": "end_turn",
+        "text": "{\"action\":\"measure\",\"why\":\"Rounds 1-2 show C and E with focus spread about 22% above the model at 2 and 3 ppm. C and D are frozen (corr_prev 1.0, var_mean unchanged across frames). A and B have only one nonzero-current point each. I will check A and B at 2 ppm, and check whether the C and E excess stays proportional to current (a gain error) at 1 ppm.\",\"prediction\":\"Healthy model sqrt(30^2+(40*ppm)^2): A and B at 2 ppm give 85.4 Å ±1%, with corr_prev under 0.03 and var_mean 1.00±0.03. If the C and E excess is a linear gain error of about 1.22, then at 1 ppm both give about 57 Å (healthy would be 50 Å). A constant offset or nonlinearity would instead give a value away from 57 Å.\",\"tests\":[[\"A\",2],[\"B\",2],[\"C\",1],[\"E\",1]]}"
+      },
+      "seconds": 17.51,
+      "request": {
+        "action": "measure",
+        "why": "Rounds 1-2 show C and E with focus spread about 22% above the model at 2 and 3 ppm. C and D are frozen (corr_prev 1.0, var_mean unchanged across frames). A and B have only one nonzero-current point each. I will check A and B at 2 ppm, and check whether the C and E excess stays proportional to current (a gain error) at 1 ppm.",
+        "prediction": "Healthy model sqrt(30^2+(40*ppm)^2): A and B at 2 ppm give 85.4 Å ±1%, with corr_prev under 0.03 and var_mean 1.00±0.03. If the C and E excess is a linear gain error of about 1.22, then at 1 ppm both give about 57 Å (healthy would be 50 Å). A constant offset or nonlinearity would instead give a value away from 57 Å.",
+        "tests": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "E",
+            1
+          ]
+        ]
+      },
+      "result": {
+        "cost": 4,
+        "settings": [
+          [
+            "A",
+            2
+          ],
+          [
+            "B",
+            2
+          ],
+          [
+            "C",
+            1
+          ],
+          [
+            "E",
+            1
+          ]
+        ],
+        "registration": "98c03d4c1bcb6871371c7679dea8ced6c3899253b7c383dfc52270593059b159",
+        "data": [
+          {
+            "device": "A",
+            "ppm": 2,
+            "period_A": 2.4,
+            "focus_A": 85.44,
+            "var_mean": 1.004,
+            "corr_prev": -0.00152,
+            "pitch_A": 0.4
+          },
+          {
+            "device": "B",
+            "ppm": 2,
+            "period_A": 4.8,
+            "focus_A": 85.44,
+            "var_mean": 1.0034,
+            "corr_prev": -0.00024,
+            "pitch_A": 1.6
+          },
+          {
+            "device": "C",
+            "ppm": 1,
+            "period_A": 2.88,
+            "focus_A": 57.2839,
+            "var_mean": 1.0109,
+            "corr_prev": 1.0,
+            "pitch_A": 0.48
+          },
+          {
+            "device": "E",
+            "ppm": 1,
+            "period_A": 2.4,
+            "focus_A": 57.2839,
+            "var_mean": 0.9816,
+            "corr_prev": 0.00386,
+            "pitch_A": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "prompt_sha256": "63458c574e12dea2ed2c372076142c4f314ed74cad4c5ccd691d4b71d06367de",
+      "reply": {
+        "model": "claude-sonnet-5-5",
+        "message_id": "msg_011Ci5HDQ1qeamTcPGo8Gc2j",
+        "usage": {
+          "input_tokens": 5427,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 2783,
+          "output_tokens_details": {
+            "thinking_tokens": 1383
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "micro_usd": 38684,
+        "stop": "end_turn",
+        "text": "{\"action\":\"finish\",\"verdict\":{\"A\":{\"faults\":[],\"abstain_scale\":false,\"evidence\":\"My model gives focus = sqrt(30²+(40·ppm)²) Å. A measured 123.69 Å at 3 ppm and 85.44 Å at 2 ppm, both exact. corr_prev was 0.007 and -0.0015, and var_mean was 1.004–1.012. period_A was 2.40 Å at 0.40 Å/px, so the scale is consistent with the grating.\"},\"B\":{\"faults\":[],\"abstain_scale\":true,\"evidence\":\"Focus matched the model at 3 ppm (123.69 Å) and 2 ppm (85.44 Å). corr_prev was 0.008 and -0.0002, and var_mean was about 1.00–1.02. At 1.6 Å/px, a 2.4 Å grating aliases to 4.8 Å, which is exactly what was observed. This is a sampling limitation, not a calibration fault, and the alias gives no defensible scale inference.\"},\"C\":{\"faults\":[\"focus\",\"calibration\",\"frozen\"],\"evidence\":\"Focus excess is 48.8 Å/ppm at 1, 2 and 3 ppm, against the expected 40, a linear gain of 1.22. corr_prev was 1.0 on every repeat and var_mean stayed 1.0109, so the noise is frozen. period_A was 2.88 Å at 0.48 Å/px, which is 6 px per period, so the true pitch is about 0.40 Å/px and the scale is 20% too large.\"},\"D\":{\"faults\":[\"frozen\"],\"evidence\":\"Focus matched the model (85.44 Å at 2 ppm, 123.69 Å at 3 ppm) and the scale is correct (2.40 Å, 0.40 Å/px). corr_prev was 1.0 on repeats and var_mean stayed identical at 0.9999 across frames, so the noise is frozen.\"},\"E\":{\"faults\":[\"focus\"],\"evidence\":\"Focus excess is 48.8 Å/ppm at 1, 2 and 3 ppm (57.28, 102.11 and 149.44 Å), a proportional gain of 1.22 over the model, which fits a lens current-response error. Noise is healthy (corr_prev ≤0.004, var_mean 0.98–1.03). Scale is correct (2.40 Å, 0.40 Å/px).\"},\"F\":{\"faults\":[\"calibration\"],\"evidence\":\"period_A was 2.88 Å at 0.48 Å/px, which is 6 px per period, so the pitch is about 20% too large (true about 0.40 Å/px). The 0.48 Å/px sampling is not aliased. Focus matched the model (85.44 Å at 2 ppm, 123.69 Å at 3 ppm). Noise is healthy (corr_prev 0.002 and 0.009, var_mean about 1.01–1.03).\"}},\"rejected\":\"I rejected a constant focus offset for C and E, since the excess scales with current. I also rejected aliasing as the cause of the C and F scale error, since 0.48 Å/px is below the Nyquist limit. Limitations: the frozen-noise tests used only two to three frames per device, and A, B and F had no 1 ppm point. B's scale cannot be judged because of aliasing. The current-response model assumes Cc = 2 mm and a 30 Å floor, which supports the 1.22 gain only as a model-dependent estimate. Passage support is limited: 11110471 says lens-current instability contributes defocus spread, and 39885260 supports using Pearson correlations of noise. The specific 2ΔI/I·Cc model and the fault calls are my own inference.\",\"intervention\":\"C and E: restore the magnetic current response (the gain is about 1.22 too high). C and F: recalibrate length by a factor of about 0.833, bringing 0.48 Å/px to about 0.40 Å/px. C and D: redraw the noise, because the frames are frozen and not independent. A: no action. B: no repair for aliasing; it is a sampling limitation. If scale verification is needed, re-image at finer sampling.\",\"citations\":[\"11110471\",\"39885260\"]}"
+      },
+      "seconds": 19.9,
+      "request": {
+        "action": "finish",
+        "verdict": {
+          "A": {
+            "faults": [],
+            "abstain_scale": false,
+            "evidence": "My model gives focus = sqrt(30²+(40·ppm)²) Å. A measured 123.69 Å at 3 ppm and 85.44 Å at 2 ppm, both exact. corr_prev was 0.007 and -0.0015, and var_mean was 1.004–1.012. period_A was 2.40 Å at 0.40 Å/px, so the scale is consistent with the grating."
+          },
+          "B": {
+            "faults": [],
+            "abstain_scale": true,
+            "evidence": "Focus matched the model at 3 ppm (123.69 Å) and 2 ppm (85.44 Å). corr_prev was 0.008 and -0.0002, and var_mean was about 1.00–1.02. At 1.6 Å/px, a 2.4 Å grating aliases to 4.8 Å, which is exactly what was observed. This is a sampling limitation, not a calibration fault, and the alias gives no defensible scale inference."
+          },
+          "C": {
+            "faults": [
+              "focus",
+              "calibration",
+              "frozen"
+            ],
+            "evidence": "Focus excess is 48.8 Å/ppm at 1, 2 and 3 ppm, against the expected 40, a linear gain of 1.22. corr_prev was 1.0 on every repeat and var_mean stayed 1.0109, so the noise is frozen. period_A was 2.88 Å at 0.48 Å/px, which is 6 px per period, so the true pitch is about 0.40 Å/px and the scale is 20% too large."
+          },
+          "D": {
+            "faults": [
+              "frozen"
+            ],
+            "evidence": "Focus matched the model (85.44 Å at 2 ppm, 123.69 Å at 3 ppm) and the scale is correct (2.40 Å, 0.40 Å/px). corr_prev was 1.0 on repeats and var_mean stayed identical at 0.9999 across frames, so the noise is frozen."
+          },
+          "E": {
+            "faults": [
+              "focus"
+            ],
+            "evidence": "Focus excess is 48.8 Å/ppm at 1, 2 and 3 ppm (57.28, 102.11 and 149.44 Å), a proportional gain of 1.22 over the model, which fits a lens current-response error. Noise is healthy (corr_prev ≤0.004, var_mean 0.98–1.03). Scale is correct (2.40 Å, 0.40 Å/px)."
+          },
+          "F": {
+            "faults": [
+              "calibration"
+            ],
+            "evidence": "period_A was 2.88 Å at 0.48 Å/px, which is 6 px per period, so the pitch is about 20% too large (true about 0.40 Å/px). The 0.48 Å/px sampling is not aliased. Focus matched the model (85.44 Å at 2 ppm, 123.69 Å at 3 ppm). Noise is healthy (corr_prev 0.002 and 0.009, var_mean about 1.01–1.03)."
+          }
+        },
+        "rejected": "I rejected a constant focus offset for C and E, since the excess scales with current. I also rejected aliasing as the cause of the C and F scale error, since 0.48 Å/px is below the Nyquist limit. Limitations: the frozen-noise tests used only two to three frames per device, and A, B and F had no 1 ppm point. B's scale cannot be judged because of aliasing. The current-response model assumes Cc = 2 mm and a 30 Å floor, which supports the 1.22 gain only as a model-dependent estimate. Passage support is limited: 11110471 says lens-current instability contributes defocus spread, and 39885260 supports using Pearson correlations of noise. The specific 2ΔI/I·Cc model and the fault calls are my own inference.",
+        "intervention": "C and E: restore the magnetic current response (the gain is about 1.22 too high). C and F: recalibrate length by a factor of about 0.833, bringing 0.48 Å/px to about 0.40 Å/px. C and D: redraw the noise, because the frames are frozen and not independent. A: no action. B: no repair for aliasing; it is a sampling limitation. If scale verification is needed, re-image at finer sampling.",
+        "citations": [
+          "11110471",
+          "39885260"
+        ]
+      },
+      "result": {
+        "finished": true
+      }
+    }
+  ],
+  "sha256": "0e711a41b9f639a5268bb055b5caebcb221155114b52739171bf31204dcf8b0f"
+}

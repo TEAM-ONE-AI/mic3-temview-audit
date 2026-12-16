@@ -13,9 +13,9 @@ PIN = "54f8bba11a448ea0872020695580ede2923d27b8"
 PATCHES = sorted((ROOT / "patches").glob("*.patch"))
 
 
-def replay(patched):
+def replay(patched, patches=PATCHES):
     results = {}
-    for patch in PATCHES:
+    for patch in patches:
         script = ROOT / "findings" / patch.stem / "repro.py"
         run = subprocess.run([sys.executable, str(script), "--check-fix"], capture_output=True, text=True)
         if patched:
@@ -82,13 +82,20 @@ def verify(tmp):
         subprocess.run(["tar", "-xf", "-", "-C", export], stdin=archive, check=True)
     os.environ["TEMVIEW_ROOT"] = str(export)
     before = replay(False)
+    isolated = {}
+    for patch in PATCHES:
+        subprocess.run(["git", "apply", patch], cwd=export, check=True)
+        try:
+            isolated[patch.stem] = replay(True, [patch])[patch.stem]
+        finally:
+            subprocess.run(["git", "apply", "--reverse", patch], cwd=export, check=True)
     for patch in PATCHES:
         subprocess.run(["git", "apply", "--check", patch], cwd=export, check=True)
         subprocess.run(["git", "apply", patch], cwd=export, check=True)
     after = replay(True)
     rows = {p.stem: {**before[p.stem], **after[p.stem],
                      "patch_sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in PATCHES}
-    report = {"pin": PIN, "checks": rows, "preserved": controls(tmp)}
+    report = {"pin": PIN, "checks": rows, "isolated": isolated, "preserved": controls(tmp)}
     (ROOT / "results/patch_validation.json").write_text(json.dumps(report, indent=2)+"\n")
 
 
