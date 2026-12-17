@@ -31,4 +31,4 @@ return pr.Cc * 1e7 * Math.hypot(rel * sE, rel * pr.dVV, 2 * pr.dII);
 
 This preserves the existing Cc convention for pure energy and voltage fluctuations. The TEM envelope (`js/sim.js:250`) and metadata (`js/export.js:136`) share the helper. Keep the 1/e conversion in `js/abtem.js:38`. Regression check the matched pairs against 75 Å², including the zero-current control.
 
-[Full evidence and standalone replay](https://github.com/edudc/mic3-temview-audit/tree/main/findings/01-lens-current) · [Patch](https://github.com/edudc/mic3-temview-audit/blob/main/patches/01-lens-current.patch) · [Validation](https://github.com/edudc/mic3-temview-audit/blob/main/results/patch_validation.json)
+[Full evidence and standalone replay](https://github.com/TEAM-ONE-AI/mic3-temview-audit/tree/main/findings/01-lens-current) · [Patch](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/patches/01-lens-current.patch) · [Validation](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/results/patch_validation.json)

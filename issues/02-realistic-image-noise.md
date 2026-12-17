@@ -31,4 +31,4 @@ The pattern branches of `js/export.js:50–54,59–64` similarly forward arrays.
 
 This is a minimal counting model. For TEM/STEM it assumes normalized incident intensity. Patterns use the full field as illuminated area and unity collection, and 4D uses the scan-cell area. These explicit assumptions are useful for testing independence and dose scaling. A calibrated camera model still needs detector efficiency, illuminated area and gain.
 
-[Full evidence and standalone replay](https://github.com/edudc/mic3-temview-audit/tree/main/findings/02-realistic-image-noise) · [Patch](https://github.com/edudc/mic3-temview-audit/blob/main/patches/02-realistic-image-noise.patch) · [Validation](https://github.com/edudc/mic3-temview-audit/blob/main/results/patch_validation.json)
+[Full evidence and standalone replay](https://github.com/TEAM-ONE-AI/mic3-temview-audit/tree/main/findings/02-realistic-image-noise) · [Patch](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/patches/02-realistic-image-noise.patch) · [Validation](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/results/patch_validation.json)

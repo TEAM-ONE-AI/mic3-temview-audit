@@ -26,4 +26,4 @@ A 30 mrad acquisition labelled 17 mrad misstates the aperture by 43%. A diffract
 
 The scripting state builder at `js/scripting.js:124` always returns `S.alpha`. The active pupil in `js/sim.js:180` uses `S.alpha4d` for 4D-STEM. Select the same mode-specific value in the state builder, as the connection metadata already does in `js/connect.js:21`. Leave the beam calculation and conventional STEM settings unchanged.
 
-[Full evidence and standalone replay](https://github.com/edudc/mic3-temview-audit/tree/main/findings/05-4d-convergence) · [Patch](https://github.com/edudc/mic3-temview-audit/blob/main/patches/05-4d-convergence.patch) · [Validation](https://github.com/edudc/mic3-temview-audit/blob/main/results/patch_validation.json)
+[Full evidence and standalone replay](https://github.com/TEAM-ONE-AI/mic3-temview-audit/tree/main/findings/05-4d-convergence) · [Patch](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/patches/05-4d-convergence.patch) · [Validation](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/results/patch_validation.json)

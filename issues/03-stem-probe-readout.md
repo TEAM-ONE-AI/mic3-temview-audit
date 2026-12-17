@@ -33,4 +33,4 @@ Using this array as the effective point-spread function understates the model wi
 
 Preserve the existing array and mark it as coherent in metadata. Include the source FWHM in Å. Optionally export a second effective probe by blurring a padded copy of the intensity with pixel sigma `sourceSize / (2.355 * sim.probe.dx)`, preserving integrated flux. Keep the scan path unchanged to avoid double blur. Regression tests should verify that the coherent width stays fixed while the effective width grows.
 
-[Full evidence and standalone replay](https://github.com/edudc/mic3-temview-audit/tree/main/findings/03-stem-probe-readout) · [Patch](https://github.com/edudc/mic3-temview-audit/blob/main/patches/03-stem-probe-readout.patch) · [Validation](https://github.com/edudc/mic3-temview-audit/blob/main/results/patch_validation.json)
+[Full evidence and standalone replay](https://github.com/TEAM-ONE-AI/mic3-temview-audit/tree/main/findings/03-stem-probe-readout) · [Patch](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/patches/03-stem-probe-readout.patch) · [Validation](https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/results/patch_validation.json)
