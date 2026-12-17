@@ -1,5 +1,8 @@
 # PhysAudit · Autonomous Literature-Grounded AI Scientist for Digital Twin Validation
 
+[![Code license: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-blue.svg)](LICENSE)
+[![Content license: CC BY-SA 4.0](https://img.shields.io/badge/content-CC_BY--SA_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+
 **Team:** TEAM ONE · Machine Learning for Microscopy Hackathon 3 (Challenge 4: TEM-view Physics Audit)
 
 **Can an AI scientist tell when its microscope is wrong—and fix it?** Given only the official [Challenge 4 brief](data/vendor/TEM-view-hackathon-2026/challenges/04-physics-audit/README.md), live **Valency MCP** literature retrieval, and a kernel-locked black-box sandbox around [TEM-view](https://github.com/Advanced-EM/TEM-view) (`54f8bba`), our autonomous AI scientists discovered **15 distinct defects across all 6 microscopy domains**—from missing dynamical silicon double-diffraction and Debye–Waller potential non-conservation to missing STEM chromatic aberration and detector shot noise—and autonomously generated verified JavaScript patches passing **107/107** simulator regression controls.
