@@ -110,8 +110,8 @@ We test the pre-registration step on synthetic twins, not on TEM-view: a correct
 Harness changes raise the union of accepted defects from 2 to 5 to 11, but each cell is one run, so we give no interval and do not rank the models. The version 3 campaign costs \$23.23: Sonnet \$2.35, Opus \$6.33 and Fable \$14.55. Opus accepts 7 findings, Sonnet 4 and Fable 4. Reviewers send 6 submissions back for revision (3 Opus, 3 Fable) and reject 1 (Opus).
 
 % ============================================================ 05
-\sect{05}{Valency}{Role of Bond}
-The agent retrieves literature through the Valency Model Context Protocol (MCP) server, which Valency calls Bond \verify{confirm with Valency that Bond is the name of this MCP server}. Registration requires a citation, so every measurement carries a record identifier, a quoted passage and a sealed prediction. Bond answers paper searches and lookups by identifier. The log holds 143 decisions that cite 40 distinct records, readable without a Valency account (\texttt{provenance/}).
+\sect{05}{Valency}{Role of Valency MCP}
+The agent retrieves literature through the Valency Model Context Protocol (MCP) server. Registration requires a citation, so every measurement carries a record identifier, a quoted passage and a sealed prediction. The server answers paper searches and lookups by identifier. The log holds 143 decisions that cite 40 distinct records, readable without a Valency account (\texttt{provenance/}).
 
 \end{multicols}
 
@@ -122,7 +122,7 @@ The agent retrieves literature through the Valency Model Context Protocol (MCP) 
 
 Retrieved records shaped specific predictions. Gao and Peng~[4] on the temperature dependence of Debye-Waller factors anchor both Debye-Waller findings. Malis et al.~[5] on the EELS log-ratio method anchor the collection-angle defect, and McMullan et al.~[6] and Meyer and Kirkland~[7] on detector noise anchor the shot-noise findings. Searches per run in version 3 are 7 (Sonnet), 4 (Opus) and 13 (Fable) (FIG.~2b).
 
-The impact is narrower than the log suggests. Five Opus findings cite one general review, Egerton and Watanabe~[8], which gave background but not the decisive equation (FIG.~2c). Sonnet's Debye-Waller prediction uses a parameter change of about 1.5 \AA$^2$ between 10 K and 900 K. The retrieved abstract contains no such value, so it comes from the model, and the provenance log records it as the model's own derivation. The test needs only the sign: any positive change predicts a decrease, and TEM-view shows an increase. In version 1, one run per model and arm shows no effect of retrieval: Fable with and without it, and Sonnet without it, found the missing noise. The synthetic ablation tests sealed predictions, not Bond. We claim provenance and auditability, not better discovery.
+The impact is narrower than the log suggests. Five Opus findings cite one general review, Egerton and Watanabe~[8], which gave background but not the decisive equation (FIG.~2c). Sonnet's Debye-Waller prediction uses a parameter change of about 1.5 \AA$^2$ between 10 K and 900 K. The retrieved abstract contains no such value, so it comes from the model, and the provenance log records it as the model's own derivation. The test needs only the sign: any positive change predicts a decrease, and TEM-view shows an increase. In version 1, one run per model and arm shows no effect of retrieval: Fable with and without it, and Sonnet without it, found the missing noise. The synthetic ablation tests sealed predictions, not Valency MCP. We claim provenance and auditability, not better discovery.
 
 % ============================================================ 06
 \sect{06}{Outlook}{Limits and next steps}
