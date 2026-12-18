@@ -4,7 +4,7 @@ export MLFLOW_TRACKING_URI ?= http://127.0.0.1:5000
 
 .PHONY: test eval findings multislice verify-patches replay-mcp \
         verify-v1 verify-v2 verify-v3 replay-v3 score-v3 \
-        summary-pdf sync-reqs verify
+        report report-figures sync-reqs verify
 
 test:
 	$(PY) -m pytest -q
@@ -43,10 +43,13 @@ replay-v3:
 score-v3:
 	$(PY) campaign/score_unhobbled.py
 
-summary-pdf:
-	pdflatex -interaction=nonstopmode PROJECT_SUMMARY.tex
-	pdflatex -interaction=nonstopmode PROJECT_SUMMARY.tex
-	rm -f PROJECT_SUMMARY.aux PROJECT_SUMMARY.log PROJECT_SUMMARY.out
+report:
+	cd docs && lualatex -interaction=nonstopmode report.tex && lualatex -interaction=nonstopmode report.tex
+	mv docs/report.pdf docs/PhysAudit_Report.pdf
+	rm -f docs/report.aux docs/report.log docs/report.out
+
+report-figures:
+	$(PY) scripts/make_report_figures.py
 
 sync-reqs:
 	uv export --no-hashes --no-dev -o requirements.txt
